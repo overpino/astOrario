@@ -27,13 +27,13 @@ let globalBrowser = null;
 async function getBrowser() {
     if (!globalBrowser) {
         globalBrowser = await puppeteer.launch({
-            headless: true,
-            // Flag ottimizzati per server Linux/VPS
-            args: [
-                '--no-sandbox', 
-                '--disable-setuid-sandbox', 
-                '--disable-dev-shm-usage',
-                '--disable-gpu'
+        headless: true,
+        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || null, // <--- AGGIUNTA IMPORTANTE
+        args: [
+            '--no-sandbox', 
+            '--disable-setuid-sandbox', 
+            '--disable-dev-shm-usage',
+            '--disable-gpu'
             ]
         });
     }
