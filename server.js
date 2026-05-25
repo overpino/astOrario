@@ -27,6 +27,8 @@ app.use(cors({ // Limitazione dell'uso delle API solo per il dominio
     origin: process.env.ALLOWED_ORIGIN || 'https://astorario.onrender.com/'
 }));
 
+app.use(express.static(path.join(__dirname, 'public')));
+
 // --- RATE LIMITING ---
 // Limita ogni IP a 100 richieste ogni 15 minuti
 const apiLimiter = rateLimit({
