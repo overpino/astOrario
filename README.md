@@ -4,8 +4,6 @@
   # AstOrario
 </div>
 
----
-
 AstOrario is a mobile-optimized web wrapper designed to check bus schedules and routes for the Azienda Siciliana Trasporti (AST) network in Sicily.
 
 The project operates as a scraper-backed utility that queries the transit network data in real-time, processes the layout, and displays clean itineraries, intermediate stops, and chronological connection data.
