@@ -4,11 +4,30 @@ const cors = require('cors');
 const path = require('path');
 const NodeCache = require('node-cache');
 const rateLimit = require('express-rate-limit');
+const helmet = require('helmet');
 
 const app = express();
-app.use(cors());
 
-// --- SICUREZZA: Rate Limiting ---
+app.use(
+    helmet({
+        contentSecurityPolicy: {
+            directives: {
+                defaultSrc: ["'self'"],
+                scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.tailwindcss.com", "https://gc.zgo.at"],
+                styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+                fontSrc: ["'self'", "https://fonts.gstatic.com"],
+                imgSrc: ["'self'", "data:", "https://salvatorefede.goatcounter.com"],
+                connectSrc: ["'self'", "https://salvatorefede.goatcounter.com"]
+            },
+        },
+    })
+);
+
+app.use(cors({ // Limitazione dell'uso delle API solo per il dominio
+    origin: process.env.ALLOWED_ORIGIN || 'https://astorario.onrender.com/'
+}));
+
+// --- RATE LIMITING ---
 // Limita ogni IP a 100 richieste ogni 15 minuti
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -17,23 +36,26 @@ const apiLimiter = rateLimit({
 });
 app.use('/api/', apiLimiter);
 
-// --- PERFORMANCE: Configurazione Cache ---
+// --- CACHE ---
 const cache = new NodeCache({ stdTTL: 600 }); // Cache di default: 10 minuti
 
 const AST_URL = 'http://www.aziendasicilianatrasporti.it:8080/default.aspx?id=1';
 
-// --- GESTIONE BROWSER: Singleton Pattern ---
+// --- GESTIONE BROWSER ---
 let globalBrowser = null;
 async function getBrowser() {
-    if (!globalBrowser) {
+    if (!globalBrowser || !globalBrowser.isConnected()) {
+        if (globalBrowser) {
+            try { await globalBrowser.close(); } catch (_) {}
+        }
         globalBrowser = await puppeteer.launch({
-        headless: true,
-        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || null, // <--- AGGIUNTA IMPORTANTE
-        args: [
-            '--no-sandbox', 
-            '--disable-setuid-sandbox', 
-            '--disable-dev-shm-usage',
-            '--disable-gpu'
+            headless: "new", 
+            executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || null,
+            args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',
+                '--disable-gpu'
             ]
         });
     }
@@ -42,10 +64,8 @@ async function getBrowser() {
 
 // --- LOGICA CONDIVISA: Funzione DRY ---
 async function compilaModuloRicerca(page, partenza, arrivo, data) {
-    // Ripristinato networkidle2 come nel tuo codice originale
     await page.goto(AST_URL, { waitUntil: 'networkidle2', timeout: 30000 });
 
-    // Rimosso { visible: true }, usiamo solo l'attesa base
     await page.waitForSelector('select[name="FromSiteDrop"]', { timeout: 15000 });
     await page.select('select[name="FromSiteDrop"]', partenza);
 
@@ -54,9 +74,23 @@ async function compilaModuloRicerca(page, partenza, arrivo, data) {
         return Array.from(options).some(opt => opt.value === idArrivo);
     }, { timeout: 15000 }, arrivo);
 
-    await page.select('select[name="ToSiteDrop"]', arrivo);
-    await new Promise(resolve => setTimeout(resolve, 1000));
+await page.select('select[name="ToSiteDrop"]', arrivo);
+    
+    // Aspetta prima che la select torni abilitata nel DOM
+    await page.waitForSelector('select[name="ToSiteDrop"]:not([disabled])', { timeout: 5000 }).catch(() => {});
 
+    // await page.waitForFunction(() => {
+    //     // Se il sito usa ScriptManager di ASP.NET, verifichiamo lo stato dell'istanza
+    //     if (typeof Sys !== 'undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+    //         return !Sys.WebForms.PageRequestManager.getInstance().get_isInAsyncPostBack();
+    //     }
+    //     return true; // Se non esiste, andiamo avanti
+    // }, { timeout: 5000 }).catch(() => {});
+
+    // Micro-attesa prima dell'evaluate
+    await new Promise(resolve => setTimeout(resolve, 300));
+
+    // 2. Compiliamo i campi della data
     await page.evaluate((dataInserita) => {
         const inputData = document.getElementById('DataPartenza');
         if(inputData) inputData.value = dataInserita;
@@ -70,7 +104,15 @@ async function compilaModuloRicerca(page, partenza, arrivo, data) {
         if(hiddenState) hiddenState.value = dataInserita;
     }, data);
 
+    // 3. Ora che la pagina ha registrato i dati ed è reattiva, clicchiamo su Cerca
     await page.click('#Cerca');
+    
+    try {
+        // Aspettiamo direttamente che compaia la tabella dei risultati o la fieldset
+        await page.waitForSelector('table#GridView1, fieldset', { timeout: 8000 });
+    } catch (e) {
+        // Gestito nel blocco successivo della rotta se non trova elementi
+    }
 }
 
 // --- ROTTE API ---
@@ -82,7 +124,7 @@ app.get('/api/cities', async (req, res) => {
     }
 
     const browser = await getBrowser();
-    const context = await browser.createBrowserContext(); // <--- CREA SESSIONE ISOLATA
+    const context = await browser.createBrowserContext(); // Crea sessione
     const page = await context.newPage();
     
     try {
@@ -102,15 +144,15 @@ app.get('/api/cities', async (req, res) => {
         console.error("Errore in /api/cities:", error.message);
         res.status(500).json({ error: 'Errore nel recupero città' });
     } finally {
-        await context.close(); // <--- CHIUDE CONTESTO, PAGINA E CANCELLA I COOKIE    
+        await context.close(); // Chiude contesto e pagina 
     }
 });
 
 app.get('/api/search', async (req, res) => {
     const { partenza, arrivo, data } = req.query;
 
-    if (!partenza || !arrivo || !data) {
-        return res.status(400).json({ error: 'Mancano i parametri.' });
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(data)) {
+        return res.status(400).json({ error: 'Formato data non valido. Usa DD/MM/YYYY.' });
     }
 
     const cacheKey = `search_${partenza}_${arrivo}_${data}`;
@@ -120,7 +162,7 @@ app.get('/api/search', async (req, res) => {
 
     const browser = await getBrowser();
     const context = await browser.createBrowserContext(); // 1. Crea contesto
-    const page = await context.newPage(); // 2. Nuova pagina isolata
+    const page = await context.newPage(); // 2. Pagina isolata
     
     try {
         await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
@@ -180,13 +222,13 @@ app.get('/api/search', async (req, res) => {
 app.get('/api/details', async (req, res) => {
     let { partenza, arrivo, data, idCorsa } = req.query;
 
-    if (!partenza || !arrivo || !data || !idCorsa) {
-        return res.status(400).json({ error: 'Mancano i parametri.' });
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(data)) {
+        return res.status(400).json({ error: 'Formato data non valido. Usa DD/MM/YYYY.' });
     }
 
-    // SICUREZZA: Sanitizzazione base per evitare Injection/SSRF
-    idCorsa = encodeURIComponent(idCorsa.trim());
-    if (!/^[a-zA-Z0-9_]+$/.test(idCorsa)) {
+    //Sanitizzazione 
+    idCorsa = idCorsa.trim();
+    if (!/^[a-zA-Z0-9_\-]+$/.test(idCorsa)) { 
         return res.status(400).json({ error: 'ID Corsa non valido.' });
     }
 
@@ -236,7 +278,7 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// Gestione pulita della chiusura del server
+// Chiusura del server
 process.on('SIGINT', async () => {
     console.log("Chiusura del server. Terminazione di Puppeteer...");
     if (globalBrowser) await globalBrowser.close();

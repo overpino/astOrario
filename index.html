@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>AstOrario</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script data-goatcounter="https://salvatorefede.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-        
+
     <script>
         tailwind.config = {
             theme: {
@@ -35,26 +36,49 @@
         }
     </script>
     <style>
-        * { -webkit-tap-highlight-color: transparent; }
-        .blink-text { animation: blink 1s steps(2, start) infinite; }
-        @keyframes blink { to { visibility: hidden; } }
-        input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .blink-text {
+            animation: blink 2s steps(2, start) infinite;
+        }
+
+        @keyframes blink {
+            to {
+                visibility: hidden;
+            }
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
+
 <body class="bg-avorio text-antracite antialiased min-h-screen flex flex-col">
 
     <header class="border-b-2 border-antracite bg-white px-4 py-4 sticky top-0 z-50">
         <div class="max-w-md mx-auto flex items-center justify-center gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" class="text-antracite">
-                <path d="M4 6c0-2.2 1.8-4 4-4h8c2.2 0 4 1.8 4 4v11H4V6z"/>
-                <path d="M4 17h16"/>
-                <path d="M6 17v2a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-2"/>
-                <path d="M16 17v2a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-2"/>
-                <rect x="6" y="6" width="12" height="5"/>
-                <circle cx="7" cy="14" r="1"/>
-                <circle cx="17" cy="14" r="1"/>
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"
+                class="text-antracite">
+                <path d="M4 6c0-2.2 1.8-4 4-4h8c2.2 0 4 1.8 4 4v11H4V6z" />
+                <path d="M4 17h16" />
+                <path d="M6 17v2a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-2" />
+                <path d="M16 17v2a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-2" />
+                <rect x="6" y="6" width="12" height="5" />
+                <circle cx="7" cy="14" r="1" />
+                <circle cx="17" cy="14" r="1" />
             </svg>
             <h1 class="text-2xl font-bold uppercase tracking-tight">AstOrario - Orari dei bus</h1>
         </div>
@@ -66,48 +90,68 @@
                 <div class="flex flex-col gap-1 relative">
                     <label for="partenzaInput" class="text-sm font-bold uppercase tracking-wider">Partenza</label>
                     <div class="relative z-20">
-                        <input type="text" id="partenzaInput" autocomplete="off" placeholder="Scrivi o scegli stazione..." required
+                        <input type="text" id="partenzaInput" autocomplete="off"
+                            placeholder="Scrivi o scegli stazione..." required
                             class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-giallosole/10 transition-colors">
                         <input type="hidden" id="partenzaValue" required>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-antracite">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-antracite">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
                         </div>
                     </div>
-                    <ul id="partenzaList" class="hidden absolute top-full left-0 right-0 mt-1 bg-white border-2 border-antracite shadow-brutal max-h-48 overflow-y-auto no-scrollbar z-30"></ul>
+                    <ul id="partenzaList"
+                        class="hidden absolute top-full left-0 right-0 mt-1 bg-white border-2 border-antracite shadow-brutal max-h-48 overflow-y-auto no-scrollbar z-30">
+                    </ul>
                 </div>
 
                 <div class="flex flex-col gap-1 relative">
                     <label for="arrivoInput" class="text-sm font-bold uppercase tracking-wider">Destinazione</label>
                     <div id="arrivoContainer" class="relative z-10 opacity-50 transition-opacity duration-300">
-                        <input type="text" id="arrivoInput" autocomplete="off" placeholder="Scegli prima la partenza" required disabled
+                        <input type="text" id="arrivoInput" autocomplete="off" placeholder="Scegli prima la partenza"
+                            required disabled
                             class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-giallosole/10 transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed">
                         <input type="hidden" id="arrivoValue" required>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-antracite">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-antracite">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
                         </div>
                     </div>
-                    <ul id="arrivoList" class="hidden absolute top-full left-0 right-0 mt-1 bg-white border-2 border-antracite shadow-brutal max-h-48 overflow-y-auto no-scrollbar z-30"></ul>
+                    <ul id="arrivoList"
+                        class="hidden absolute top-full left-0 right-0 mt-1 bg-white border-2 border-antracite shadow-brutal max-h-48 overflow-y-auto no-scrollbar z-30">
+                    </ul>
                 </div>
 
                 <div class="flex flex-col gap-1 mt-2">
                     <label for="data" class="text-sm font-bold uppercase tracking-wider">Data di viaggio</label>
-                    <input type="date" id="data" required class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-giallosole/10 transition-colors">
+                    <input type="date" id="data" required
+                        class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-giallosole/10 transition-colors">
                 </div>
 
-                <button type="submit" class="mt-4 w-full bg-giallosole text-antracite border-2 border-antracite font-bold text-lg py-4 px-6 uppercase tracking-wider shadow-brutal hover:shadow-brutal-lg hover:-translate-y-0.5 active:shadow-brutal-active active:translate-y-1 transition-all">
+                <button type="submit"
+                    class="mt-4 w-full bg-giallosole text-antracite border-2 border-antracite font-bold text-lg py-4 px-6 uppercase tracking-wider shadow-brutal hover:shadow-brutal-lg hover:-translate-y-0.5 active:shadow-brutal-active active:translate-y-1 transition-all">
                     Cerca Orari
                 </button>
             </form>
         </section>
 
-        <div id="errorBox" class="hidden bg-terracotta/10 border-2 border-terracotta text-terracotta p-4 shadow-[4px_4px_0px_#E05D3A] font-medium" role="alert">
+        <div id="errorBox"
+            class="hidden bg-terracotta/10 border-2 border-terracotta text-terracotta p-4 shadow-[4px_4px_0px_#E05D3A] font-medium"
+            role="alert">
             <span class="block uppercase font-bold text-sm mb-1">Errore</span>
             <span id="errorText" class="text-sm">Si è verificato un problema.</span>
         </div>
 
-        <div id="loading" class="hidden py-10 flex flex-col items-center justify-center border-2 border-dashed border-antracite/30">
+        <div id="loading"
+            class="hidden py-10 flex flex-col items-center justify-center border-2 border-dashed border-antracite/30">
             <div class="w-8 h-8 border-4 border-antracite border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p class="font-bold uppercase tracking-wider text-sm blink-text">Ricerca connessioni AST...</p>
+            <p class="font-bold uppercase tracking-wider text-sm blink-text">Ricerca connessioni AST</p>
+            <p class="font-bold uppercase tracking-wider text-sm blink-text">Attesa stimata: 6-7 sec</p>
         </div>
 
         <section id="results" class="flex flex-col gap-4 pb-4"></section>
@@ -115,13 +159,13 @@
 
     <footer class="mt-auto py-4 flex items-center justify-center text-center px-4">
         <p class="text-[9px] font-medium text-antracite/30 uppercase tracking-[0.2em]">
-            Wrapper AST sviluppato da Salvatore Fede
+            SF - 2026
         </p>
     </footer>
 
     <script>
-        const API_BASE_URL = '/api'; 
-        let listaCittaGlobal = []; 
+        const API_BASE_URL = '/api';
+        let listaCittaGlobal = [];
 
         const inputData = document.getElementById('data');
         const today = new Date().toISOString().split('T')[0];
@@ -143,23 +187,23 @@
             const renderList = (filterText) => {
                 const excludedId = excludeInputId ? document.getElementById(excludeInputId).value : null;
 
-                const filtered = listaCittaGlobal.filter(c => 
-                    c.nome.toLowerCase().includes(filterText.toLowerCase()) && 
-                    c.id !== excludedId 
+                const filtered = listaCittaGlobal.filter(c =>
+                    c.nome.toLowerCase().includes(filterText.toLowerCase()) &&
+                    c.id !== excludedId
                 );
-                
+
                 if (filtered.length === 0) {
                     list.innerHTML = `<li class="px-4 py-3 text-antracite/50 italic font-semibold">Nessuna fermata trovata</li>`;
                 } else {
-                    list.innerHTML = filtered.map(c => 
+                    list.innerHTML = filtered.map(c =>
                         `<li data-id="${c.id}" class="px-4 py-3 border-b-2 border-antracite/10 hover:bg-giallosole cursor-pointer font-semibold uppercase text-sm transition-colors">${c.nome}</li>`
                     ).join('');
                 }
             };
 
             input.addEventListener('focus', () => {
-                input.value = ''; 
-                hidden.value = ''; 
+                input.value = '';
+                hidden.value = '';
                 renderList('');
                 list.classList.remove('hidden');
             });
@@ -170,11 +214,11 @@
             });
 
             list.addEventListener('mousedown', (e) => {
-                if(e.target.tagName === 'LI' && e.target.dataset.id) {
+                if (e.target.tagName === 'LI' && e.target.dataset.id) {
                     input.value = e.target.textContent;
                     hidden.value = e.target.dataset.id;
                     list.classList.add('hidden');
-                    if(onSelectCallback) onSelectCallback(); 
+                    if (onSelectCallback) onSelectCallback();
                 }
             });
 
@@ -183,14 +227,14 @@
             input.addEventListener('blur', () => {
                 setTimeout(() => {
                     list.classList.add('hidden');
-                    
+
                     const esattaCorrispondenza = listaCittaGlobal.find(c => c.nome.toLowerCase() === input.value.trim().toLowerCase());
-                    
+
                     if (esattaCorrispondenza) {
                         input.value = esattaCorrispondenza.nome;
                         hidden.value = esattaCorrispondenza.id;
-                        if(onSelectCallback && inputId === 'partenzaInput') onSelectCallback();
-                    } else if(!hidden.value) {
+                        if (onSelectCallback && inputId === 'partenzaInput') onSelectCallback();
+                    } else if (!hidden.value) {
                         input.value = '';
                     }
                 }, 200);
@@ -200,19 +244,19 @@
         function sbloccaDestinazione() {
             const arrivoInput = document.getElementById('arrivoInput');
             const arrivoContainer = document.getElementById('arrivoContainer');
-            
+
             arrivoInput.disabled = false;
             arrivoInput.placeholder = "Scrivi o scegli destinazione...";
-            arrivoInput.value = ""; 
+            arrivoInput.value = "";
             document.getElementById('arrivoValue').value = "";
-            
+
             arrivoContainer.classList.remove('opacity-50');
         }
 
         async function caricaCitta() {
             const CACHE_KEY = 'ast_cities_data';
             const CACHE_TIME_KEY = 'ast_cities_timestamp';
-            const CACHE_TTL = 7 * 24 * 60 * 60 * 1000; 
+            const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
 
             try {
                 const cachedData = localStorage.getItem(CACHE_KEY);
@@ -224,13 +268,13 @@
                 } else {
                     const res = await fetch(`${API_BASE_URL}/cities`);
                     if (!res.ok) throw new Error("Errore connessione.");
-                    
+
                     listaCittaGlobal = await res.json();
-                    
+
                     localStorage.setItem(CACHE_KEY, JSON.stringify(listaCittaGlobal));
                     localStorage.setItem(CACHE_TIME_KEY, now.toString());
                 }
-                
+
                 setupAutocomplete('partenzaInput', 'partenzaList', 'partenzaValue', sbloccaDestinazione);
                 setupAutocomplete('arrivoInput', 'arrivoList', 'arrivoValue', null, 'partenzaValue');
 
@@ -242,16 +286,16 @@
 
         document.getElementById('searchForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+
             const pID = document.getElementById('partenzaValue').value;
             const aID = document.getElementById('arrivoValue').value;
 
-            if(!pID || !aID) {
+            if (!pID || !aID) {
                 showError("Devi selezionare Partenza e Destinazione dai menu a tendina.");
                 return;
             }
 
-            if(pID === aID) {
+            if (pID === aID) {
                 showError("La destinazione non può essere uguale alla partenza.");
                 return;
             }
@@ -265,11 +309,11 @@
 
             try {
                 const res = await fetch(`${API_BASE_URL}/search?partenza=${pID}&arrivo=${aID}&data=${reqDate}`);
-                
+
                 // Gestione specifica degli errori
                 if (res.status === 429) throw new Error("Troppe richieste. Aspetta qualche minuto.");
                 if (!res.ok) throw new Error(res.status === 404 ? "Nessuna corsa trovata per questa data." : "Errore lettura server AST.");
-                
+
                 const corse = await res.json();
                 renderResults(corse, pID, aID, reqDate);
             } catch (err) {
@@ -281,10 +325,7 @@
 
         function renderResults(corse, pID, aID, date) {
             const resultsDiv = document.getElementById('results');
-            if(corse.length === 0) {
-                showError("Non ci sono pullman disponibili.");
-                return;
-            }
+            if (corse.length === 0) { showError("Non ci sono pullman disponibili."); return; }
 
             corse.forEach(corsa => {
                 const card = document.createElement('article');
@@ -293,45 +334,57 @@
 
                 let luogoPartenza = corsa.tratta;
                 let luogoArrivo = "";
-                
                 if (corsa.tratta.toLowerCase().includes("arrivo a:")) {
                     const parti = corsa.tratta.split(/arrivo a:/i);
-                    luogoPartenza = parti[0].replace(/partenz[ae]\s*da:/i, '').trim(); 
+                    luogoPartenza = parti[0].replace(/partenz[ae]\s*da:/i, '').trim();
                     luogoArrivo = parti[1].trim();
                 }
-
                 card.innerHTML = `
-                    <div class="p-4 flex flex-col gap-3">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <span class="block text-[10px] font-bold uppercase tracking-widest text-antracite/60">Partenza</span>
-                                <h2 class="text-4xl font-bold tracking-tighter">${corsa.partenza}</h2>
-                            </div>
-                            <div class="text-right">
-                                <span class="block text-[10px] font-bold uppercase tracking-widest text-antracite/60">Corsa ID</span>
-                                <span class="text-sm font-bold">#${corsa.idCorsa}</span>
-                            </div>
-                        </div>
-                        
-                        <div class="pt-3 border-t-2 border-antracite/10 mt-1 flex flex-col gap-2">
-                            <div class="flex items-start gap-2">
-                                <span class="border border-antracite bg-giallosole text-antracite text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">DA</span>
-                                <span class="text-sm font-bold uppercase leading-tight mt-0.5">${luogoPartenza}</span>
-                            </div>
-                            ${luogoArrivo ? `
-                            <div class="flex items-start gap-2">
-                                <span class="border border-antracite bg-giallosole text-antracite text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">A</span>
-                                <span class="text-sm font-bold uppercase leading-tight mt-0.5">${luogoArrivo}</span>
-                            </div>
-                            ` : ''}
-                        </div>
+            <div class="p-4 flex flex-col gap-3">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-antracite/60">Partenza</span>
+                        <h2 class="text-4xl font-bold tracking-tighter js-partenza"></h2>
                     </div>
-                    <button onclick="toggleDetails('${corsa.idCorsa}', '${pID}', '${aID}', '${date}', '${detailId}')" class="w-full bg-avorio border-t-2 border-antracite py-3 text-sm font-bold uppercase tracking-wider hover:bg-giallosole transition-colors flex justify-center items-center gap-2">
-                        <span>Espandi Itinerario</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </button>
-                    <div id="${detailId}" class="hidden border-t-2 border-antracite bg-white p-4"></div>
-                `;
+                    <div class="text-right">
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-antracite/60">Corsa ID</span>
+                        <span class="text-sm font-bold js-id"></span>
+                    </div>
+                </div>
+                <div class="pt-3 border-t-2 border-antracite/10 mt-1 flex flex-col gap-2">
+                    <div class="flex items-start gap-2">
+                        <span class="border border-antracite bg-giallosole text-antracite text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">DA</span>
+                        <span class="text-sm font-bold uppercase leading-tight mt-0.5 js-luogo-partenza"></span>
+                    </div>
+                    <div class="js-arrivo-row hidden flex items-start gap-2">
+                        <span class="border border-antracite bg-giallosole text-antracite text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">A</span>
+                        <span class="text-sm font-bold uppercase leading-tight mt-0.5 js-luogo-arrivo"></span>
+                    </div>
+                </div>
+            </div>
+            <div id="${detailId}" class="hidden border-t-2 border-antracite bg-white p-4"></div>
+        `;
+
+                // 2. Dati dinamici via textContent
+                card.querySelector('.js-partenza').textContent = corsa.partenza;
+                card.querySelector('.js-id').textContent = `#${corsa.idCorsa}`;
+                card.querySelector('.js-luogo-partenza').textContent = luogoPartenza;
+                if (luogoArrivo) {
+                    const arrivoRow = card.querySelector('.js-arrivo-row');
+                    arrivoRow.classList.remove('hidden');
+                    arrivoRow.querySelector('.js-luogo-arrivo').textContent = luogoArrivo;
+                }
+
+                // 3. Button con addEventListener
+                const btn = document.createElement('button');
+                btn.className = "w-full bg-avorio border-t-2 border-antracite py-3 text-sm font-bold uppercase tracking-wider hover:bg-giallosole transition-colors flex justify-center items-center gap-2";
+                btn.innerHTML = `<span>Espandi Itinerario</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>`;
+                btn.addEventListener('click', () => toggleDetails(corsa.idCorsa, pID, aID, date, detailId));
+
+                // 4. Inserisci il button prima del div dettagli
+                const detailDiv = card.querySelector(`#${detailId}`);
+                card.insertBefore(btn, detailDiv);
+
                 resultsDiv.appendChild(card);
             });
         }
@@ -339,7 +392,7 @@
         async function toggleDetails(idCorsa, p, a, d, targetId) {
             const container = document.getElementById(targetId);
             const btnSpan = container.previousElementSibling.querySelector('span');
-            
+
             if (!container.classList.contains('hidden') && container.innerHTML !== '') {
                 container.classList.add('hidden');
                 btnSpan.textContent = 'Espandi Itinerario';
@@ -360,7 +413,7 @@
                 if (res.status === 429) throw new Error("Troppe richieste.");
                 if (!res.ok) throw new Error();
                 const fermate = await res.json();
-                
+
                 let html = '<div class="relative ml-2 mt-2 flex flex-col gap-4 border-l-2 border-antracite pl-6">';
                 fermate.forEach((f, i) => {
                     const isLast = i === fermate.length - 1;
@@ -385,4 +438,5 @@
         caricaCitta();
     </script>
 </body>
+
 </html>

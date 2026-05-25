@@ -17,8 +17,8 @@ WORKDIR /usr/src/app
 # Copia i file del progetto
 COPY package*.json ./
 
-# Installa le dipendenze Node
-RUN npm install
+# Installa le dipendenze Node utili
+RUN npm ci --omit=dev
 
 # Copia il resto del codice
 COPY . .
