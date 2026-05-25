@@ -4,7 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AstOrario</title>
+
+    <title>AstOrario - Orari Pullman AST Sicilia, Fermate e Linee Bus</title>
+    <meta name="description"
+        content="Trova rapidamente gli orari dei pullman AST (Azienda Siciliana Trasporti). Calcola il tuo percorso, scopri le fermate, le linee e i tempi di attesa per i bus in tutta la Sicilia. Servizio rapido e ottimizzato per mobile.">
+    <meta name="keywords"
+        content="AST orari, Azienda Siciliana Trasporti, pullman Sicilia, orari bus Catania, autolinee AST, orari pullman Palermo, coincidenze AST, tratte Sicilia bus">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://astorario.it">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AstOrario - Orari Pullman AST Sicilia e Fermate Bus">
+    <meta property="og:description"
+        content="Verifica gli orari ufficiali e le tratte dell'Azienda Siciliana Trasporti in un click. Semplice, veloce e ottimizzato.">
+
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="AstOrario" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +41,7 @@
                     colors: {
                         avorio: '#F9F9F6',
                         antracite: '#1A1A1A',
-                        giallosole: '#FFD166',
+                        bluast: '#045fb0',
                         terracotta: '#E05D3A'
                     },
                     boxShadow: {
@@ -38,6 +56,24 @@
     <style>
         * {
             -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        input[type="date"] {
+            align-items: center;
+            display: inline-flex;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            padding: 0;
+            margin: 0;
+        }
+
+        input[type="date"]::-webkit-inner-spin-button,
+        input[type="date"]::-webkit-clear-button {
+            display: none;
+            -webkit-appearance: none;
         }
 
         .blink-text {
@@ -48,10 +84,6 @@
             to {
                 visibility: hidden;
             }
-        }
-
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            cursor: pointer;
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -80,11 +112,25 @@
                 <circle cx="7" cy="14" r="1" />
                 <circle cx="17" cy="14" r="1" />
             </svg>
-            <h1 class="text-2xl font-bold uppercase tracking-tight">AstOrario - Orari dei bus</h1>
+            <h1 class="text-2xl font-bold uppercase tracking-tight">AstOrario - Percorsi e orari dei bus AST</h1>
         </div>
     </header>
 
     <main class="flex-1 w-full max-w-md mx-auto p-4 sm:p-6 flex flex-col gap-6">
+
+        <section class="sr-only">
+            <h2>Trova gli orari dei pullman dell'Azienda Siciliana Trasporti</h2>
+            <p>Benvenuto su AstOrario, lo strumento indipendente nato per semplificare la ricerca di percorsi e orari
+                dei bus gestiti dall'AST (Azienda Siciliana Trasporti). Se devi viaggiare in Sicilia e cerchi le
+                coincidenze per le tratte principali come Catania, Palermo, Siracusa, Ragusa, Messina o i piccoli comuni
+                dell'entroterra siciliano, qui trovi una navigazione ottimizzata per smartphone.</p>
+            <p>Il motore di ricerca interno ti permette di selezionare la stazione di partenza e la destinazione
+                desiderata, visualizzando immediatamente l'itinerario completo di tutte le fermate intermedie con i
+                relativi orari di arrivo e transito della corsa selezionata. Pianifica il tuo viaggio inserendo la data
+                di partenza per scoprire tutte le autolinee attive e i pullman disponibili per il trasporto regionale
+                siciliano.</p>
+        </section>
+
         <section class="bg-white border-2 border-antracite p-5 shadow-brutal">
             <form id="searchForm" class="flex flex-col gap-4">
                 <div class="flex flex-col gap-1 relative">
@@ -92,7 +138,7 @@
                     <div class="relative z-20">
                         <input type="text" id="partenzaInput" autocomplete="off"
                             placeholder="Scrivi o scegli stazione..." required
-                            class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-giallosole/10 transition-colors">
+                            class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-bluast/10 transition-colors">
                         <input type="hidden" id="partenzaValue" required>
                         <div
                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-antracite">
@@ -112,7 +158,7 @@
                     <div id="arrivoContainer" class="relative z-10 opacity-50 transition-opacity duration-300">
                         <input type="text" id="arrivoInput" autocomplete="off" placeholder="Scegli prima la partenza"
                             required disabled
-                            class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-giallosole/10 transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed">
+                            class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-bluast/10 transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed">
                         <input type="hidden" id="arrivoValue" required>
                         <div
                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-antracite">
@@ -130,11 +176,11 @@
                 <div class="flex flex-col gap-1 mt-2">
                     <label for="data" class="text-sm font-bold uppercase tracking-wider">Data di viaggio</label>
                     <input type="date" id="data" required
-                        class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-giallosole/10 transition-colors">
+                        class="w-full max-w-full min-w-0 bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-bluast/10 transition-colors appearance-none">
                 </div>
 
                 <button type="submit"
-                    class="mt-4 w-full bg-giallosole text-antracite border-2 border-antracite font-bold text-lg py-4 px-6 uppercase tracking-wider shadow-brutal hover:shadow-brutal-lg hover:-translate-y-0.5 active:shadow-brutal-active active:translate-y-1 transition-all">
+                    class="mt-4 w-full bg-bluast text-white border-2 border-antracite font-bold text-lg py-4 px-6 uppercase tracking-wider shadow-brutal hover:shadow-brutal-lg hover:-translate-y-0.5 active:shadow-brutal-active active:translate-y-1 transition-all">
                     Cerca Orari
                 </button>
             </form>
@@ -149,7 +195,7 @@
 
         <div id="loading"
             class="hidden py-10 flex flex-col items-center justify-center border-2 border-dashed border-antracite/30">
-            <div class="w-8 h-8 border-4 border-antracite border-t-transparent rounded-full animate-spin mb-4"></div>
+            <div class="w-8 h-8 border-4 border-bluast border-t-transparent rounded-full animate-spin mb-4"></div>
             <p class="font-bold uppercase tracking-wider text-sm blink-text">Ricerca connessioni AST</p>
             <p class="font-bold uppercase tracking-wider text-sm blink-text">Attesa stimata: 6-7 sec</p>
         </div>
@@ -157,7 +203,14 @@
         <section id="results" class="flex flex-col gap-4 pb-4"></section>
     </main>
 
-    <footer class="mt-auto py-4 flex items-center justify-center text-center px-4">
+    <footer
+        class="mt-auto py-6 flex flex-col items-center justify-center text-center px-4 gap-2 border-t border-antracite/10 bg-white/50">
+        <p class="text-xs font-semibold uppercase tracking-wider text-antracite/60 max-w-xs leading-relaxed">
+            AstOrario - Ricerca Orari Azienda Siciliana Trasporti
+        </p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-antracite/60 max-w-xs leading-relaxed">
+            SITO NON UFFICIALE
+        </p>
         <p class="text-[9px] font-medium text-antracite/30 uppercase tracking-[0.2em]">
             SF - 2026
         </p>
@@ -196,7 +249,7 @@
                     list.innerHTML = `<li class="px-4 py-3 text-antracite/50 italic font-semibold">Nessuna fermata trovata</li>`;
                 } else {
                     list.innerHTML = filtered.map(c =>
-                        `<li data-id="${c.id}" class="px-4 py-3 border-b-2 border-antracite/10 hover:bg-giallosole cursor-pointer font-semibold uppercase text-sm transition-colors">${c.nome}</li>`
+                        `<li data-id="${c.id}" class="px-4 py-3 border-b-2 border-antracite/10 hover:bg-bluast hover:text-white cursor-pointer font-semibold uppercase text-sm transition-colors">${c.nome}</li>`
                     ).join('');
                 }
             };
@@ -222,8 +275,6 @@
                 }
             });
 
-            // FIX: Ora, se l'utente digita il nome esatto senza cliccare la lista, 
-            // il sistema abbina automaticamente l'ID e non cancella l'input.
             input.addEventListener('blur', () => {
                 setTimeout(() => {
                     list.classList.add('hidden');
@@ -310,9 +361,8 @@
             try {
                 const res = await fetch(`${API_BASE_URL}/search?partenza=${pID}&arrivo=${aID}&data=${reqDate}`);
 
-                // Gestione specifica degli errori
                 if (res.status === 429) throw new Error("Troppe richieste. Aspetta qualche minuto.");
-                if (!res.ok) throw new Error(res.status === 404 ? "Nessuna corsa trovata per questa data." : "Errore lettura server AST.");
+                if (!res.ok) throw new Error(res.status === 404 ? "Nessuna corsa trouvata per questa data." : "Errore lettura server AST.");
 
                 const corse = await res.json();
                 renderResults(corse, pID, aID, reqDate);
@@ -353,11 +403,11 @@
                 </div>
                 <div class="pt-3 border-t-2 border-antracite/10 mt-1 flex flex-col gap-2">
                     <div class="flex items-start gap-2">
-                        <span class="border border-antracite bg-giallosole text-antracite text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">DA</span>
+                        <span class="border border-antracite bg-bluast text-white text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">DA</span>
                         <span class="text-sm font-bold uppercase leading-tight mt-0.5 js-luogo-partenza"></span>
                     </div>
                     <div class="js-arrivo-row hidden flex items-start gap-2">
-                        <span class="border border-antracite bg-giallosole text-antracite text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">A</span>
+                        <span class="border border-antracite bg-bluast text-white text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">A</span>
                         <span class="text-sm font-bold uppercase leading-tight mt-0.5 js-luogo-arrivo"></span>
                     </div>
                 </div>
@@ -365,7 +415,6 @@
             <div id="${detailId}" class="hidden border-t-2 border-antracite bg-white p-4"></div>
         `;
 
-                // 2. Dati dinamici via textContent
                 card.querySelector('.js-partenza').textContent = corsa.partenza;
                 card.querySelector('.js-id').textContent = `#${corsa.idCorsa}`;
                 card.querySelector('.js-luogo-partenza').textContent = luogoPartenza;
@@ -375,13 +424,11 @@
                     arrivoRow.querySelector('.js-luogo-arrivo').textContent = luogoArrivo;
                 }
 
-                // 3. Button con addEventListener
                 const btn = document.createElement('button');
-                btn.className = "w-full bg-avorio border-t-2 border-antracite py-3 text-sm font-bold uppercase tracking-wider hover:bg-giallosole transition-colors flex justify-center items-center gap-2";
+                btn.className = "w-full bg-avorio border-t-2 border-antracite py-3 text-sm font-bold uppercase tracking-wider hover:bg-bluast hover:text-white transition-colors flex justify-center items-center gap-2";
                 btn.innerHTML = `<span>Espandi Itinerario</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>`;
                 btn.addEventListener('click', () => toggleDetails(corsa.idCorsa, pID, aID, date, detailId));
 
-                // 4. Inserisci il button prima del div dettagli
                 const detailDiv = card.querySelector(`#${detailId}`);
                 card.insertBefore(btn, detailDiv);
 
