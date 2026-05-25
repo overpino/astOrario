@@ -1,0 +1,30 @@
+name: Node.js & Tailwind CI
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout del codice
+      uses: actions/checkout@v4
+
+    - name: Configura Node.js v20
+      uses: actions/setup-node@v4
+      with:
+        node-color: true
+        node-version: 20
+        cache: 'npm' # Ottimizza i tempi di build riutilizzando la cache di npm
+
+    - name: Installa le dipendenze
+      run: npm ci
+
+    - name: Compila il CSS di Tailwind
+      run: npm run build
+
+    - name: Verifica sintassi del Server
+      run: node --check server.js
