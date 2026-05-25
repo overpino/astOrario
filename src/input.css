@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@source "../public/**/*.html";
+
+@theme {
+  --font-sans: "Space Grotesk", sans-serif;  
+
+  --color-avorio: #F9F9F6;
+  --color-antracite: #1A1A1A;
+  --color-bluast: #045fb0;
+  --color-terracotta: #E05D3A;
+
+  --shadow-brutal: 4px 4px 0px 0px #1A1A1A;
+  --shadow-brutal-lg: 6px 6px 0px 0px #1A1A1A;
+  --shadow-brutal-active: 1px 1px 0px 0px #1A1A1A;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+
+input[type="date"] {
+    align-items: center;
+    display: inline-flex;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+}
+
+input[type="date"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-clear-button {
+    display: none;
+    -webkit-appearance: none;
+}
+
+.blink-text { 
+    animation: blink 2s steps(2, start) infinite; 
+}
+
+@keyframes blink { 
+    to { visibility: hidden; } 
+}
+
+.no-scrollbar::-webkit-scrollbar { 
+    display: none; 
+}
+
+.no-scrollbar { 
+    -ms-overflow-style: none; 
+    scrollbar-width: none; 
+}

@@ -1,34 +1,40 @@
-# Usa un'immagine Node ufficiale
-FROM node:18-slim
+# 1. Debian Slim (stabile per Puppeteer)
+FROM node:20-slim
 
-# Installa le dipendenze di sistema necessarie per Puppeteer (Chromium)
-RUN apt-get update \
-    && apt-get install -y wget gnupg \
-    && wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
-    && sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list' \
-    && apt-get update \
-    && apt-get install -y google-chrome-stable fonts-ipafont-gothic fonts-wqy-zenhei fonts-thai-tlwg fonts-kacst fonts-freefont-ttf libxss1 \
-      --no-install-recommends \
+# 2. Installa le dipendenze di sistema necessarie per Chromium
+RUN apt-get update && apt-get install -y \
+    wget \
+    gnupg \
+    ca-certificates \
+    procps \
+    libxss1 \
+    --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
-# Configura la cartella di lavoro
+# 3. Configura la cartella di lavoro
 WORKDIR /usr/src/app
 
-# Copia i file del progetto
+# 4. Copia i file dei pacchetti
 COPY package*.json ./
 
-# Installa le dipendenze Node utili
-RUN npm ci --omit=dev
+# 5. Installa TUTTE le dipendenze (incluse quelle di sviluppo come tailwindcss)
+RUN npm ci
 
-# Copia il resto del codice
+# 6. Copia tutto il codice del progetto
 COPY . .
 
-# Diciamo a Puppeteer di non scaricare la sua versione di Chrome, useremo quella installata sopra
+# 7. COMPILAZIONE DI TAILWIND (Esegue lo script nel package.json)
+RUN npm run build
+
+# 8. Pulisce le dipendenze di sviluppo per alleggerire il container finale su Render
+RUN npm prune --production
+
+# 9. Variabili d'ambiente per dire a Puppeteer di usare il Chrome del sistema
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome-stable
 
-# Esponi la porta
+# 10. Esponi la porta
 EXPOSE 3000
 
-# Avvia l'app
+# 11. Avvia il server
 CMD ["node", "server.js"]
