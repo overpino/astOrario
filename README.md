@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="270" alt="AstOrario Logo" src="https://github.com/user-attachments/assets/f9de2b3e-ab34-4e2d-82f5-d3d44445a7bc"/>
+  <img width="270" alt="AstOrario Logo" src="https://github.com/user-attachments/assets/980d30e7-5ab8-4dce-b72f-90be1ba04a09"/>
 
   # AstOrario
 </div>
