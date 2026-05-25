@@ -1,3 +1,5 @@
+<img width="540" alt="AstOrario Logo" src="https://github.com/user-attachments/assets/f9de2b3e-ab34-4e2d-82f5-d3d44445a7bc" />
+
 # AstOrario
 
 AstOrario is a mobile-optimized web wrapper designed to check bus schedules and routes for the Azienda Siciliana Trasporti (AST) network in Sicily.
