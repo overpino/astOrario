@@ -23,6 +23,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
     <link rel="shortcut icon" href="/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <meta name="theme-color" content="#045fb0" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="AstOrario" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
@@ -99,6 +103,49 @@
 
     <main class="flex-1 w-full max-w-md mx-auto p-4 sm:p-6 flex flex-col gap-6">
 
+        <div id="offlineBanner"
+            class="hidden bg-terracotta/10 border-2 border-terracotta text-terracotta px-4 py-2.5 shadow-[4px_4px_0px_#E05D3A] flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2.5 h-2.5 bg-terracotta inline-block shrink-0"></span>
+            <span>Modalità offline — connessione assente</span>
+        </div>
+
+        <div id="pwaInstallBanner"
+            class="hidden bg-white border-2 border-antracite p-3 shadow-brutal flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+                <span class="text-xs font-bold uppercase tracking-wider">Installa AstOrario</span>
+                <span class="text-[11px] font-medium text-antracite/70">Aggiungi alla schermata Home</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="pwaInstallBtn"
+                    class="bg-bluast text-white border-2 border-antracite px-3 py-1.5 text-xs font-bold uppercase tracking-wider hover:shadow-brutal active:translate-y-0.5 transition-all flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                            d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M12 4v12m0 0l-4-4m4 4l4-4" />
+                    </svg>
+                    <span>Installa</span>
+                </button>
+                <button type="button" id="pwaDismissBtn" aria-label="Chiudi avviso installazione"
+                    class="border-2 border-antracite bg-avorio px-2 py-1.5 text-xs font-bold text-antracite/70 hover:bg-terracotta hover:text-white transition-colors">
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <div id="iosInstallModal"
+            class="hidden fixed inset-0 z-50 bg-antracite/60 flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-white border-2 border-antracite p-5 shadow-brutal-lg flex flex-col gap-3">
+                <h3 class="text-base font-bold uppercase tracking-tight">Installa su iPhone / iPad</h3>
+                <p class="text-sm font-medium text-antracite/80 leading-relaxed">
+                    1. Tocca l'icona <strong>Condividi</strong> nella barra di Safari.<br>
+                    2. Scorri e seleziona <strong>Aggiungi alla schermata Home</strong>.
+                </p>
+                <button type="button" id="iosModalCloseBtn"
+                    class="mt-2 w-full bg-bluast text-white border-2 border-antracite py-2.5 text-xs font-bold uppercase tracking-wider shadow-brutal">
+                    Ho capito
+                </button>
+            </div>
+        </div>
+
         <section class="sr-only">
             <h2>Trova gli orari dei pullman dell'Azienda Siciliana Trasporti</h2>
             <p>Benvenuto su AstOrario, lo strumento indipendente nato per semplificare la ricerca di percorsi e orari
@@ -167,6 +214,11 @@
             </form>
         </section>
 
+        <section id="savedRoutesSection" class="hidden flex flex-col gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-antracite/70">Tratte salvate</span>
+            <div id="savedRoutesList" class="flex flex-col gap-2"></div>
+        </section>
+
         <div id="errorBox"
             class="hidden bg-terracotta/10 border-2 border-terracotta text-terracotta p-4 shadow-[4px_4px_0px_#E05D3A] font-medium"
             role="alert">
@@ -174,11 +226,67 @@
             <span id="errorText" class="text-sm">Si è verificato un problema.</span>
         </div>
 
-        <div id="loading"
-            class="hidden py-10 flex flex-col items-center justify-center border-2 border-dashed border-antracite/30">
-            <div class="w-8 h-8 border-4 border-bluast border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p class="font-bold uppercase tracking-wider text-sm blink-text">Ricerca connessioni AST</p>
-            <p class="font-bold uppercase tracking-wider text-sm blink-text">Attesa stimata: 6-7 sec</p>
+        <div id="loading" class="hidden flex flex-col gap-4" aria-busy="true" aria-live="polite">
+            <div class="flex items-center justify-center gap-3 py-2">
+                <div class="w-4 h-4 border-2 border-bluast border-t-transparent rounded-full animate-spin"></div>
+                <p class="font-bold uppercase tracking-wider text-xs text-antracite/70">Ricerca in corso...</p>
+            </div>
+
+            <div class="bg-white border-2 border-antracite shadow-brutal flex flex-col animate-pulse">
+                <div class="p-4 flex flex-col gap-3">
+                    <div class="flex justify-between items-start">
+                        <div class="flex flex-col gap-2">
+                            <span class="block h-2.5 w-14 bg-antracite/15"></span>
+                            <span class="block h-9 w-24 bg-antracite/15"></span>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <span class="block h-2.5 w-12 bg-antracite/15"></span>
+                            <span class="block h-4 w-10 bg-antracite/15"></span>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t-2 border-antracite/10 mt-1 flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="h-4 w-8 bg-bluast/30 border border-antracite/20"></span>
+                            <span class="h-4 w-3/4 bg-antracite/15"></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="h-4 w-8 bg-bluast/30 border border-antracite/20"></span>
+                            <span class="h-4 w-2/3 bg-antracite/15"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full bg-avorio border-t-2 border-antracite py-3.5 flex justify-center">
+                    <span class="h-3.5 w-32 bg-antracite/15"></span>
+                </div>
+            </div>
+
+            <div class="bg-white border-2 border-antracite shadow-brutal flex flex-col animate-pulse">
+                <div class="p-4 flex flex-col gap-3">
+                    <div class="flex justify-between items-start">
+                        <div class="flex flex-col gap-2">
+                            <span class="block h-2.5 w-14 bg-antracite/15"></span>
+                            <span class="block h-9 w-24 bg-antracite/15"></span>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <span class="block h-2.5 w-12 bg-antracite/15"></span>
+                            <span class="block h-4 w-10 bg-antracite/15"></span>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t-2 border-antracite/10 mt-1 flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="h-4 w-8 bg-bluast/30 border border-antracite/20"></span>
+                            <span class="h-4 w-2/3 bg-antracite/15"></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="h-4 w-8 bg-bluast/30 border border-antracite/20"></span>
+                            <span class="h-4 w-1/2 bg-antracite/15"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full bg-avorio border-t-2 border-antracite py-3.5 flex justify-center">
+                    <span class="h-3.5 w-32 bg-antracite/15"></span>
+                </div>
+            </div>
         </div>
 
         <section id="results" class="flex flex-col gap-4 pb-4"></section>
@@ -197,7 +305,7 @@
             corse sul canale ufficiale.
         </p>
         <p class="text-[9px] font-medium text-antracite/30 uppercase tracking-[0.2em] mt-1">
-            SALVATORE FEDE - 2026
+            <a href="https://github.com/overpino" target="_blank" rel="noopener noreferrer" class="hover:text-antracite/60 transition-colors">github.com/overpino</a> - 2026
         </p>
     </footer>
 
@@ -205,8 +313,18 @@
         const API_BASE_URL = '/api';
         let listaCittaGlobal = [];
 
+        const SAVED_ROUTES_KEY = 'ast_saved_routes_v1';
+
+        function getLocalTodayISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
         const inputData = document.getElementById('data');
-        const today = new Date().toISOString().split('T')[0];
+        const today = getLocalTodayISO();
         inputData.value = today;
         inputData.min = today;
 
@@ -217,15 +335,18 @@
         };
         const hideError = () => document.getElementById('errorBox').classList.add('hidden');
 
-        function setupAutocomplete(inputId, listId, hiddenId, onSelectCallback = null, excludeInputId = null) {
+        let listaDestinazioniGlobal = [];
+
+        function setupAutocomplete(inputId, listId, hiddenId, onSelectCallback = null, excludeInputId = null, sourceGetter = () => listaCittaGlobal) {
             const input = document.getElementById(inputId);
             const list = document.getElementById(listId);
             const hidden = document.getElementById(hiddenId);
 
             const renderList = (filterText) => {
                 const excludedId = excludeInputId ? document.getElementById(excludeInputId).value : null;
+                const source = sourceGetter();
 
-                const filtered = listaCittaGlobal.filter(c =>
+                const filtered = source.filter(c =>
                     c.nome.toLowerCase().includes(filterText.toLowerCase()) &&
                     c.id !== excludedId
                 );
@@ -263,8 +384,8 @@
             input.addEventListener('blur', () => {
                 setTimeout(() => {
                     list.classList.add('hidden');
-
-                    const esattaCorrispondenza = listaCittaGlobal.find(c => c.nome.toLowerCase() === input.value.trim().toLowerCase());
+                    const source = sourceGetter();
+                    const esattaCorrispondenza = source.find(c => c.nome.toLowerCase() === input.value.trim().toLowerCase());
 
                     if (esattaCorrispondenza) {
                         input.value = esattaCorrispondenza.nome;
@@ -277,30 +398,57 @@
             });
         }
 
-        function sbloccaDestinazione() {
+        async function sbloccaDestinazione() {
             const arrivoInput = document.getElementById('arrivoInput');
             const arrivoContainer = document.getElementById('arrivoContainer');
+            const pID = document.getElementById('partenzaValue').value;
+
+            arrivoInput.disabled = true;
+            arrivoInput.placeholder = "Caricamento destinazioni...";
+            arrivoInput.value = "";
+            document.getElementById('arrivoValue').value = "";
+            listaDestinazioniGlobal = listaCittaGlobal;
+
+            if (pID) {
+                try {
+                    const res = await fetch(`${API_BASE_URL}/destinations?partenza=${encodeURIComponent(pID)}`);
+                    if (res.ok) {
+                        const dests = await res.json();
+                        if (Array.isArray(dests) && dests.length > 0) {
+                            listaDestinazioniGlobal = dests;
+                        }
+                    }
+                } catch (_) {}
+            }
 
             arrivoInput.disabled = false;
             arrivoInput.placeholder = "Scrivi o scegli destinazione...";
-            arrivoInput.value = "";
-            document.getElementById('arrivoValue').value = "";
-
             arrivoContainer.classList.remove('opacity-50');
         }
 
         async function caricaCitta() {
-            const CACHE_KEY = 'ast_cities_data';
-            const CACHE_TIME_KEY = 'ast_cities_timestamp';
+            const CACHE_KEY = 'ast_cities_data_v2';
+            const CACHE_TIME_KEY = 'ast_cities_timestamp_v2';
             const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+
+            localStorage.removeItem('ast_cities_data');
+            localStorage.removeItem('ast_cities_timestamp');
 
             try {
                 const cachedData = localStorage.getItem(CACHE_KEY);
                 const cachedTime = localStorage.getItem(CACHE_TIME_KEY);
                 const now = new Date().getTime();
 
-                if (cachedData && cachedTime && (now - parseInt(cachedTime)) < CACHE_TTL) {
-                    listaCittaGlobal = JSON.parse(cachedData);
+                let parsedCache = null;
+                if (cachedData && cachedTime && (now - parseInt(cachedTime, 10)) < CACHE_TTL) {
+                    const candidate = JSON.parse(cachedData);
+                    if (Array.isArray(candidate) && candidate.length > 50 && candidate.every(c => /^\d+$/.test(String(c.id)))) {
+                        parsedCache = candidate;
+                    }
+                }
+
+                if (parsedCache) {
+                    listaCittaGlobal = parsedCache;
                 } else {
                     const res = await fetch(`${API_BASE_URL}/cities`);
                     if (!res.ok) throw new Error("Errore connessione.");
@@ -312,7 +460,7 @@
                 }
 
                 setupAutocomplete('partenzaInput', 'partenzaList', 'partenzaValue', sbloccaDestinazione);
-                setupAutocomplete('arrivoInput', 'arrivoList', 'arrivoValue', null, 'partenzaValue');
+                setupAutocomplete('arrivoInput', 'arrivoList', 'arrivoValue', null, 'partenzaValue', () => listaDestinazioniGlobal);
 
             } catch (err) {
                 document.getElementById('partenzaInput').placeholder = "Errore offline";
@@ -320,11 +468,167 @@
             }
         }
 
+        function getSavedRoutes() {
+            try {
+                const raw = localStorage.getItem(SAVED_ROUTES_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed)
+                    ? parsed.filter(r => r && r.pID && r.pName && r.aID && r.aName)
+                    : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function setSavedRoutes(routes) {
+            localStorage.setItem(SAVED_ROUTES_KEY, JSON.stringify(routes));
+        }
+
+        function isRouteSaved(pID, aID) {
+            return getSavedRoutes().some(r => r.pID === pID && r.aID === aID);
+        }
+
+        function toggleSavedRoute(route) {
+            const routes = getSavedRoutes();
+            const existingIndex = routes.findIndex(r => r.pID === route.pID && r.aID === route.aID);
+            if (existingIndex >= 0) {
+                routes.splice(existingIndex, 1);
+            } else {
+                routes.unshift({
+                    pID: route.pID,
+                    pName: route.pName,
+                    aID: route.aID,
+                    aName: route.aName
+                });
+            }
+            setSavedRoutes(routes);
+            renderSavedRoutes();
+        }
+
+        function ensureSavedRoute(route) {
+            const routes = getSavedRoutes();
+            if (!routes.some(r => r.pID === route.pID && r.aID === route.aID)) {
+                routes.unshift({
+                    pID: route.pID,
+                    pName: route.pName,
+                    aID: route.aID,
+                    aName: route.aName
+                });
+                setSavedRoutes(routes);
+                renderSavedRoutes();
+            }
+        }
+
+        function renderSavedRoutes() {
+            const section = document.getElementById('savedRoutesSection');
+            const list = document.getElementById('savedRoutesList');
+            const routes = getSavedRoutes();
+
+            if (routes.length === 0) {
+                section.classList.add('hidden');
+                list.innerHTML = '';
+                return;
+            }
+
+            section.classList.remove('hidden');
+            list.innerHTML = '';
+
+            routes.forEach(route => {
+                const wrapper = document.createElement('div');
+                wrapper.className = "bg-white border-2 border-antracite shadow-brutal flex items-stretch";
+
+                const runBtn = document.createElement('button');
+                runBtn.type = 'button';
+                runBtn.className = "flex-1 px-4 py-3 text-left flex items-center justify-between gap-2 hover:bg-bluast hover:text-white transition-colors group";
+
+                const routeLabel = document.createElement('span');
+                routeLabel.className = "text-xs font-bold uppercase tracking-wide leading-tight";
+                routeLabel.textContent = `${route.pName} → ${route.aName}`;
+
+                const todayBadge = document.createElement('span');
+                todayBadge.className = "text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 border border-antracite bg-avorio text-antracite shrink-0";
+                todayBadge.textContent = "Oggi";
+
+                runBtn.appendChild(routeLabel);
+                runBtn.appendChild(todayBadge);
+                runBtn.addEventListener('click', () => runSavedRouteToday(route));
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.setAttribute('aria-label', `Rimuovi tratta ${route.pName} - ${route.aName}`);
+                removeBtn.setAttribute('title', 'Rimuovi dai salvati');
+                removeBtn.className = "px-3 border-l-2 border-antracite bg-bluast text-white hover:bg-terracotta transition-colors flex items-center justify-center";
+                removeBtn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3h14a1 1 0 0 1 1 1v17l-8-4-8 4V4a1 1 0 0 1 1-1z"/></svg>`;
+                removeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleSavedRoute(route);
+                });
+
+                wrapper.appendChild(runBtn);
+                wrapper.appendChild(removeBtn);
+                list.appendChild(wrapper);
+            });
+        }
+
+        function runSavedRouteToday(route) {
+            const todayISO = getLocalTodayISO();
+            document.getElementById('partenzaInput').value = route.pName;
+            document.getElementById('partenzaValue').value = route.pID;
+
+            const arrivoInput = document.getElementById('arrivoInput');
+            const arrivoContainer = document.getElementById('arrivoContainer');
+            arrivoInput.disabled = false;
+            arrivoInput.placeholder = "Scrivi o scegli destinazione...";
+            arrivoInput.value = route.aName;
+            document.getElementById('arrivoValue').value = route.aID;
+            arrivoContainer.classList.remove('opacity-50');
+            listaDestinazioniGlobal = [{ id: route.aID, nome: route.aName }];
+
+            inputData.min = todayISO;
+            inputData.value = todayISO;
+
+            fetch(`${API_BASE_URL}/destinations?partenza=${encodeURIComponent(route.pID)}`)
+                .then(res => res.ok ? res.json() : null)
+                .then(dests => {
+                    if (Array.isArray(dests) && dests.length > 0) {
+                        listaDestinazioniGlobal = dests;
+                    }
+                })
+                .catch(() => {});
+
+            executeSearch(route.pID, route.pName, route.aID, route.aName, todayISO);
+        }
+
+        async function executeSearch(pID, pName, aID, aName, isoDate) {
+            hideError();
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('loading').classList.remove('hidden');
+
+            const [y, m, d] = isoDate.split('-');
+            const reqDate = `${d}/${m}/${y}`;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/search?partenza=${encodeURIComponent(pID)}&arrivo=${encodeURIComponent(aID)}&data=${encodeURIComponent(reqDate)}`);
+
+                if (res.status === 429) throw new Error("Troppe richieste. Aspetta qualche minuto.");
+                if (!res.ok) throw new Error(res.status === 404 ? "Nessuna corsa trovata per questa data." : "Errore lettura server AST.");
+
+                const corse = await res.json();
+                renderResults(corse, pID, aID, reqDate, pName, aName);
+            } catch (err) {
+                showError(err.message);
+            } finally {
+                document.getElementById('loading').classList.add('hidden');
+            }
+        }
+
         document.getElementById('searchForm').addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const pID = document.getElementById('partenzaValue').value;
+            const pName = document.getElementById('partenzaInput').value.trim();
             const aID = document.getElementById('arrivoValue').value;
+            const aName = document.getElementById('arrivoInput').value.trim();
 
             if (!pID || !aID) {
                 showError("Devi selezionare Partenza e Destinazione dai menu a tendina.");
@@ -336,31 +640,19 @@
                 return;
             }
 
-            hideError();
-            document.getElementById('results').innerHTML = '';
-            document.getElementById('loading').classList.remove('hidden');
-
-            const [y, m, d] = inputData.value.split('-');
-            const reqDate = `${d}/${m}/${y}`;
-
-            try {
-                const res = await fetch(`${API_BASE_URL}/search?partenza=${pID}&arrivo=${aID}&data=${reqDate}`);
-
-                if (res.status === 429) throw new Error("Troppe richieste. Aspetta qualche minuto.");
-                if (!res.ok) throw new Error(res.status === 404 ? "Nessuna corsa trouvata per questa data." : "Errore lettura server AST.");
-
-                const corse = await res.json();
-                renderResults(corse, pID, aID, reqDate);
-            } catch (err) {
-                showError(err.message);
-            } finally {
-                document.getElementById('loading').classList.add('hidden');
-            }
+            await executeSearch(pID, pName, aID, aName, inputData.value);
         });
 
-        function renderResults(corse, pID, aID, date) {
+        function renderResults(corse, pID, aID, date, pName, aName) {
             const resultsDiv = document.getElementById('results');
             if (corse.length === 0) { showError("Non ci sono pullman disponibili."); return; }
+
+            ensureSavedRoute({
+                pID,
+                pName: pName || pID,
+                aID,
+                aName: aName || aID
+            });
 
             corse.forEach(corsa => {
                 const card = document.createElement('article');
@@ -467,6 +759,82 @@
             }
         }
 
+        function setupPWA() {
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch(() => {});
+                });
+            }
+
+            const offlineBanner = document.getElementById('offlineBanner');
+            const updateOnlineStatus = () => {
+                if (navigator.onLine) {
+                    offlineBanner.classList.add('hidden');
+                } else {
+                    offlineBanner.classList.remove('hidden');
+                }
+            };
+            window.addEventListener('online', updateOnlineStatus);
+            window.addEventListener('offline', updateOnlineStatus);
+            updateOnlineStatus();
+
+            const isStandalone =
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.navigator.standalone === true;
+            if (isStandalone) return;
+
+            const installBanner = document.getElementById('pwaInstallBanner');
+            const installBtn = document.getElementById('pwaInstallBtn');
+            const dismissBtn = document.getElementById('pwaDismissBtn');
+            const iosModal = document.getElementById('iosInstallModal');
+            const iosCloseBtn = document.getElementById('iosModalCloseBtn');
+
+            let deferredPrompt = null;
+            const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+            if (isIOS && !sessionStorage.getItem('pwa_banner_dismissed')) {
+                installBanner.classList.remove('hidden');
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                if (!sessionStorage.getItem('pwa_banner_dismissed')) {
+                    installBanner.classList.remove('hidden');
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredPrompt = null;
+                installBanner.classList.add('hidden');
+                iosModal.classList.add('hidden');
+            });
+
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    await deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        installBanner.classList.add('hidden');
+                    }
+                    deferredPrompt = null;
+                } else if (isIOS) {
+                    iosModal.classList.remove('hidden');
+                }
+            });
+
+            dismissBtn.addEventListener('click', () => {
+                sessionStorage.setItem('pwa_banner_dismissed', '1');
+                installBanner.classList.add('hidden');
+            });
+
+            iosCloseBtn.addEventListener('click', () => {
+                iosModal.classList.add('hidden');
+            });
+        }
+
+        setupPWA();
+        renderSavedRoutes();
         caricaCitta();
     </script>
 </body>

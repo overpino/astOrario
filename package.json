@@ -4,6 +4,7 @@
   "main": "server.js",
   "description": "Wrapper indipendente per gli orari dei bus AST Sicilia",
   "scripts": {
+    "dev": "node server.js",
     "build": "npx @tailwindcss/cli -i ./src/input.css -o ./public/css/style.css --minify",
     "start": "npm run build && node server.js",
     "start:prod": "npm run build && pm2 start server.js --name 'ast-orari'",
@@ -19,8 +20,7 @@
     "express": "^5.2.1",
     "express-rate-limit": "^8.3.2",
     "helmet": "^8.2.0",
-    "node-cache": "^5.1.2",
-    "puppeteer": "^24.41.0"
+    "node-cache": "^5.1.2"
   },
   "devDependencies": {
     "tailwindcss": "^4.3.0"
