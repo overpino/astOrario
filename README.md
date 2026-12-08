@@ -4,17 +4,19 @@
   # AstOrario
 </div>
 
-AstOrario is a mobile-optimized web wrapper designed to check bus schedules and routes for the Azienda Siciliana Trasporti (AST) network in Sicily.
+AstOrario is a mobile-optimized Progressive Web App (PWA) wrapper designed to check bus schedules, routes, and intermediate stops for the Azienda Siciliana Trasporti (AST) network in Sicily.
 
-The project operates as a scraper-backed utility that queries the transit network data in real-time, processes the layout, and displays clean itineraries, intermediate stops, and chronological connection data.
+The project queries AST transit data in real time over lightweight HTTP requests, parses the schedule layout, and displays clean itineraries, intermediate stops, and chronological connection data.
 
 ---
 
 ## Features
 
-* **Mobile-First Layout:** Complete UI adjustments tailored to eliminate horizontal overflow and styling rendering issues native to mobile operating systems.
-* **Dynamic Autocomplete Search:** Real-time filtering for departure and destination transit stations.
-* **Itinerary Expansion:** Interactive breakdown of intermediate stops along a selected bus route, including estimated transit times.
+* **Mobile-First Neo-Brutalist UI:** Responsive layout tailored for smartphones with skeleton loading placeholders during route searches.
+* **Dynamic Autocomplete & Route Filtering:** Real-time filtering for departure stations and automatic loading of valid reachable destinations (`/api/destinations`).
+* **Saved Routes (Bookmarks):** Searched routes are saved locally (`localStorage`) for one-tap lookup of today's departures, with bookmark toggle removal.
+* **Itinerary Expansion:** Interactive breakdown of intermediate stops and transit times along a selected bus run, accelerated by ASP.NET session cookie reuse.
+* **Installable PWA:** Includes Web App Manifest (`public/favicon/site.webmanifest`), Service Worker (`public/sw.js`) for app-shell caching, an in-app install prompt (with iOS Safari instructions), and an offline connectivity indicator.
 
 ---
 
@@ -22,71 +24,69 @@ The project operates as a scraper-backed utility that queries the transit networ
 
 ### Frontend
 
-* **HTML5:** Semantic structure containing hidden metadata optimized for regional SEO indexing.
-* **Tailwind CSS v4.0:** Compiled utility-first styling utilizing native CSS variables for theme management, responsive breakpoints, and custom brutalist shadows.
-* **JavaScript (Vanilla):** Event-driven asynchronous architecture managing client-side caching via LocalStorage, autocomplete DOM nodes, and dynamic fetch API calls.
+* **HTML5:** Semantic structure with mobile/iOS PWA meta tags and regional SEO metadata.
+* **Tailwind CSS v4.0:** Compiled utility-first styling (`src/input.css` → `public/css/style.css`) with custom theme tokens and brutalist shadows.
+* **JavaScript (Vanilla):** Manages `localStorage` caching (cities and saved routes), autocomplete dropdowns, skeleton states, itinerary expansion, and PWA lifecycle/Service Worker registration.
 
 ### Backend
 
-* **Node.js & Express:** Lightweight routing server exposing standardized REST API endpoints (`/api/cities`, `/api/search`, `/api/details`).
-* **Puppeteer:** Headless browser automation handling backend session management, DOM extraction, and real-time data scraping from the primary transport infrastructure.
-* **Node-Cache:** In-memory caching layer preventing redundant network requests for static resources like station indices.
-* **Helmet & Express Rate Limit:** Security middleware safeguarding production environments against automated scrapers and brute-force traffic spikes.
+* **Node.js & Express v5:** Lightweight server exposing REST endpoints (`/api/cities`, `/api/destinations`, `/api/search`, `/api/details`) and serving static assets from `public/`.
+* **Axios (Pure HTTP Scraping):** Queries the AST ASP.NET WebForms portal directly using `http.Agent` (`keepAlive`), cookie management, and lightweight HTML parsing—requiring no headless browser or Chromium binary.
+* **Node-Cache & Deduplication:** In-memory caching (24h for cities/destinations, 10m for searches/details and ASP.NET session cookies) plus in-flight request deduplication.
+* **Helmet & Express Rate Limit:** CSP/security headers (configured for PWA manifest and service worker scope) and API rate limiting (`100` requests per 15 minutes per IP).
 
 ### Infrastructure & DevOps
 
-* **Docker:** Multi-stage image building using a Debian-slim base image configured to securely run automated system-level instances of Google Chrome.
-* **GitHub Actions:** Continuous Integration (CI) pipeline running automated validation scripts for syntax checking, compilation health, and version compatibility tracking.
-* **PM2:** Production process management for keeping application instances active under continuous server cycles.
+* **Docker:** Lightweight `node:22-slim` image with no browser dependencies, suitable for low-memory environments such as Render free tier.
+* **GitHub Actions:** CI workflow validating dependency installation, Tailwind CSS compilation, and `server.js` syntax.
+* **PM2:** Optional production process management scripts (`npm run start:prod` / `npm run stop:prod`).
 
 ---
 
 ## Local Development
 
-To run the project locally, ensure you have Node.js installed on your machine.
+Ensure you have Node.js (v20+) installed on your machine.
 
 ### 1. Installation
 
-Clone the repository and install the project dependencies:
-
 ```bash
 npm install
-
 ```
 
 ### 2. Styling Compilation
 
-The frontend depends on static assets generated by the Tailwind CSS compiler. Run the build script to parse the utility classes:
+Compile Tailwind CSS v4 into `public/css/style.css`:
 
 ```bash
 npm run build
-
 ```
 
 ### 3. Execution
 
-Start the local server instance:
+Start the server on port `3000`:
+
+```bash
+npm run dev
+```
+
+Or build CSS and start in one command:
 
 ```bash
 npm start
-
 ```
 
-The application will compile all assets and become accessible at `http://localhost:3000`.
+The application will be accessible at `http://localhost:3000`.
 
 ---
 
-## Production Deployment
+## Configuration & Deployment
 
-The project is pre-configured to build automatically via the included Dockerfile. The setup installs a sandboxed stable release of Google Chrome inside a Debian image and injects environment variables allowing the automation framework to trace the binary paths accurately.
+Environment variables (documented in `.env.example`):
 
-```text
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
-ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome-stable
+* `PORT` — HTTP port to bind (`3000` by default).
+* `ALLOWED_ORIGIN` — Optional CORS origin restriction for production deployments.
 
-```
-
-When deploying to PaaS platforms like Render, the build process follows the configuration defined in the Dockerfile steps sequentially, executing the asset minification process before stripping development packages to maintain a minimal container size.
+The `Dockerfile` uses `node:22-slim`, compiles Tailwind CSS during the image build, prunes dev dependencies, exposes port `3000`, and runs `node server.js` with minimal RAM overhead.
 
 ---
 
