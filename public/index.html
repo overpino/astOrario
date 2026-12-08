@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AstOrario - Orari Pullman AST Sicilia, Fermate e Linee Bus</title>
     <meta name="description"
@@ -23,124 +23,64 @@
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
     <link rel="shortcut icon" href="/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
-    <meta name="theme-color" content="#045fb0" />
+    <meta name="theme-color" content="#045FB0" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="AstOrario" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="/css/style.css">
 
     <script data-goatcounter="https://salvatorefede.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-    <style>
-        * {
-            -webkit-tap-highlight-color: transparent;
-            box-sizing: border-box;
-        }
-
-        input[type="date"] {
-            align-items: center;
-            display: inline-flex;
-        }
-
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            cursor: pointer;
-            padding: 0;
-            margin: 0;
-        }
-
-        input[type="date"]::-webkit-inner-spin-button,
-        input[type="date"]::-webkit-clear-button {
-            display: none;
-            -webkit-appearance: none;
-        }
-
-        .blink-text {
-            animation: blink 2s steps(2, start) infinite;
-        }
-
-        @keyframes blink {
-            to {
-                visibility: hidden;
-            }
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
 </head>
 
-<body class="bg-avorio text-antracite antialiased min-h-screen flex flex-col">
+<body class="bg-gradient-to-b from-[#DCE8F5] via-[#E4EEF7] to-[#EEF4FA] min-h-screen font-sans antialiased text-slate-900 flex flex-col">
 
-    <header class="border-b-2 border-antracite bg-white px-4 py-4 sticky top-0 z-50">
-        <div class="max-w-md mx-auto flex items-center justify-center gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"
-                class="text-antracite">
-                <path d="M4 6c0-2.2 1.8-4 4-4h8c2.2 0 4 1.8 4 4v11H4V6z" />
-                <path d="M4 17h16" />
-                <path d="M6 17v2a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-2" />
-                <path d="M16 17v2a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-2" />
-                <rect x="6" y="6" width="12" height="5" />
-                <circle cx="7" cy="14" r="1" />
-                <circle cx="17" cy="14" r="1" />
-            </svg>
-            <h1 class="text-2xl font-bold uppercase tracking-tight">AstOrario - Percorsi e orari dei bus AST</h1>
-        </div>
-    </header>
-
-    <main class="flex-1 w-full max-w-md mx-auto p-4 sm:p-6 flex flex-col gap-6">
+    <main class="flex-1 w-full max-w-md mx-auto px-4 py-6 sm:py-8 flex flex-col gap-4">
 
         <div id="offlineBanner"
-            class="hidden bg-terracotta/10 border-2 border-terracotta text-terracotta px-4 py-2.5 shadow-[4px_4px_0px_#E05D3A] flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
-            <span class="w-2.5 h-2.5 bg-terracotta inline-block shrink-0"></span>
+            class="hidden bg-red-50/85 backdrop-blur-[14px] border-[0.5px] border-red-300/80 text-red-800 rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs font-medium shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)]">
+            <svg class="w-4 h-4 shrink-0 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
             <span>Modalità offline — connessione assente</span>
         </div>
 
         <div id="pwaInstallBanner"
-            class="hidden bg-white border-2 border-antracite p-3 shadow-brutal flex items-center justify-between gap-3">
-            <div class="flex flex-col">
-                <span class="text-xs font-bold uppercase tracking-wider">Installa AstOrario</span>
-                <span class="text-[11px] font-medium text-antracite/70">Aggiungi alla schermata Home</span>
+            class="hidden bg-white/45 backdrop-blur-[14px] border-[0.5px] border-white/60 shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+                <span class="text-sm font-semibold text-slate-800 leading-tight">Installa AstOrario</span>
+                <span class="text-xs text-slate-600 leading-tight mt-0.5 truncate">Aggiungi alla schermata Home</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="pwaInstallBtn"
-                    class="bg-bluast text-white border-2 border-antracite px-3 py-1.5 text-xs font-bold uppercase tracking-wider hover:shadow-brutal active:translate-y-0.5 transition-all flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
+                    class="bg-[#045FB0]/90 hover:bg-[#034C8E] text-white font-semibold shadow-[0_2px_8px_rgba(4,95,176,0.15),inset_0_1px_1px_rgba(255,255,255,0.3)] border-[0.5px] border-white/20 active:scale-[0.98] transition-all duration-150 rounded-xl min-h-[44px] px-4 py-2 text-xs flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M12 4v12m0 0l-4-4m4 4l4-4" />
                     </svg>
                     <span>Installa</span>
                 </button>
                 <button type="button" id="pwaDismissBtn" aria-label="Chiudi avviso installazione"
-                    class="border-2 border-antracite bg-avorio px-2 py-1.5 text-xs font-bold text-antracite/70 hover:bg-terracotta hover:text-white transition-colors">
+                    class="bg-white/50 hover:bg-white/75 border-[0.5px] border-white/70 rounded-xl min-w-[44px] min-h-[44px] flex items-center justify-center text-lg leading-none text-slate-600 hover:text-slate-900 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
                     ×
                 </button>
             </div>
         </div>
 
         <div id="iosInstallModal"
-            class="hidden fixed inset-0 z-50 bg-antracite/60 flex items-center justify-center p-4">
-            <div class="w-full max-w-sm bg-white border-2 border-antracite p-5 shadow-brutal-lg flex flex-col gap-3">
-                <h3 class="text-base font-bold uppercase tracking-tight">Installa su iPhone / iPad</h3>
-                <p class="text-sm font-medium text-antracite/80 leading-relaxed">
-                    1. Tocca l'icona <strong>Condividi</strong> nella barra di Safari.<br>
-                    2. Scorri e seleziona <strong>Aggiungi alla schermata Home</strong>.
+            class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-sm flex items-center justify-center p-4">
+            <div
+                class="w-full max-w-sm bg-white/85 backdrop-blur-[18px] border-[0.5px] border-white/80 shadow-[0_12px_32px_rgba(15,23,42,0.12),inset_0_1px_1px_rgba(255,255,255,0.6)] rounded-2xl p-5 flex flex-col gap-3">
+                <h3 class="text-base font-bold text-slate-900 tracking-tight">Installa su iPhone / iPad</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    1. Tocca l'icona <strong class="font-semibold text-slate-900">Condividi</strong> nella barra di Safari.<br>
+                    2. Scorri e seleziona <strong class="font-semibold text-slate-900">Aggiungi alla schermata Home</strong>.
                 </p>
                 <button type="button" id="iosModalCloseBtn"
-                    class="mt-2 w-full bg-bluast text-white border-2 border-antracite py-2.5 text-xs font-bold uppercase tracking-wider shadow-brutal">
+                    class="mt-1 w-full min-h-[48px] bg-[#045FB0]/90 hover:bg-[#034C8E] text-white font-semibold shadow-[0_2px_8px_rgba(4,95,176,0.15),inset_0_1px_1px_rgba(255,255,255,0.3)] border-[0.5px] border-white/20 active:scale-[0.98] transition-all duration-150 rounded-xl py-2.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
                     Ho capito
                 </button>
             </div>
@@ -159,159 +99,175 @@
                 siciliano.</p>
         </section>
 
-        <section class="bg-white border-2 border-antracite p-5 shadow-brutal">
-            <form id="searchForm" class="flex flex-col gap-4">
-                <div class="flex flex-col gap-1 relative">
-                    <label for="partenzaInput" class="text-sm font-bold uppercase tracking-wider">Partenza</label>
-                    <div class="relative z-20">
+        <div class="pt-1 pb-1 flex items-center justify-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="text-[#045FB0] shrink-0" aria-hidden="true">
+                <path d="M4 6c0-2.2 1.8-4 4-4h8c2.2 0 4 1.8 4 4v11H4V6z" />
+                <path d="M4 17h16" />
+                <path d="M6 17v2a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-2" />
+                <path d="M16 17v2a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-2" />
+                <rect x="6" y="6" width="12" height="5" />
+                <circle cx="7.5" cy="14" r="1" />
+                <circle cx="16.5" cy="14" r="1" />
+            </svg>
+            <h1 class="font-bold text-3xl text-slate-900 tracking-tight">AstOrario</h1>
+        </div>
+
+        <section
+            class="rounded-2xl p-4 border-[0.5px] border-white/60 bg-white/45 backdrop-blur-[14px] shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] relative z-30">
+            <form id="searchForm" class="flex flex-col gap-3">
+                <div class="relative">
+                    <div
+                        class="min-h-[58px] rounded-xl pl-3.5 pr-14 py-2.5 bg-white/40 border-[0.5px] border-white/50 focus-within:border-[#045FB0]/40 focus-within:bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] transition-colors duration-150 flex flex-col justify-center">
+                        <label for="partenzaInput"
+                            class="flex items-center gap-1.5 text-[11px] text-slate-600 uppercase font-medium tracking-wide leading-none mb-1">
+                            <svg class="w-3.5 h-3.5 text-[#045FB0] shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+                                <circle cx="12" cy="11" r="2" />
+                            </svg>
+                            <span>Partenza</span>
+                        </label>
                         <input type="text" id="partenzaInput" autocomplete="off"
                             placeholder="Scrivi o scegli stazione..." required
-                            class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-bluast/10 transition-colors">
+                            class="w-full min-w-0 bg-transparent text-base font-semibold text-slate-900 placeholder:text-slate-500/80 placeholder:font-normal focus:outline-none">
                         <input type="hidden" id="partenzaValue" required>
-                        <div
-                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-antracite">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                            </svg>
-                        </div>
                     </div>
                     <ul id="partenzaList"
-                        class="hidden absolute top-full left-0 right-0 mt-1 bg-white border-2 border-antracite shadow-brutal max-h-48 overflow-y-auto no-scrollbar z-30">
+                        class="hidden absolute top-full left-0 right-0 mt-1.5 bg-white/95 backdrop-blur-[18px] border-[0.5px] border-white/80 rounded-xl shadow-[0_8px_24px_rgba(15,23,42,0.1)] max-h-60 overflow-y-auto no-scrollbar divide-y-[0.5px] divide-slate-200/70 z-40">
                     </ul>
                 </div>
 
-                <div class="flex flex-col gap-1 relative">
-                    <label for="arrivoInput" class="text-sm font-bold uppercase tracking-wider">Destinazione</label>
-                    <div id="arrivoContainer" class="relative z-10 opacity-50 transition-opacity duration-300">
-                        <input type="text" id="arrivoInput" autocomplete="off" placeholder="Scegli prima la partenza"
-                            required disabled
-                            class="w-full bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-bluast/10 transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed">
-                        <input type="hidden" id="arrivoValue" required>
-                        <div
-                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-antracite">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                <div class="flex justify-end pr-3 -my-[28px] relative z-20 pointer-events-none">
+                    <button type="button" id="swapCitiesBtn" aria-label="Scambia partenza e destinazione"
+                        title="Inverti partenza e destinazione"
+                        class="pointer-events-auto w-11 h-11 flex items-center justify-center bg-white/85 backdrop-blur-[12px] hover:bg-white border-[0.5px] border-white/90 rounded-full text-slate-700 hover:text-[#045FB0] shadow-[0_4px_12px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,0.8)] active:scale-95 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <div id="arrivoContainer"
+                        class="min-h-[58px] rounded-xl pl-3.5 pr-14 py-2.5 bg-white/40 border-[0.5px] border-white/50 focus-within:border-[#045FB0]/40 focus-within:bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] opacity-60 transition-all duration-150 flex flex-col justify-center">
+                        <label for="arrivoInput"
+                            class="flex items-center gap-1.5 text-[11px] text-slate-600 uppercase font-medium tracking-wide leading-none mb-1">
+                            <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+                                <circle cx="12" cy="11" r="2" />
                             </svg>
-                        </div>
+                            <span>Destinazione</span>
+                        </label>
+                        <input type="text" id="arrivoInput" autocomplete="off"
+                            placeholder="Scegli prima la partenza" required disabled
+                            class="w-full min-w-0 bg-transparent text-base font-semibold text-slate-900 placeholder:text-slate-500/80 placeholder:font-normal focus:outline-none disabled:cursor-not-allowed">
+                        <input type="hidden" id="arrivoValue" required>
                     </div>
                     <ul id="arrivoList"
-                        class="hidden absolute top-full left-0 right-0 mt-1 bg-white border-2 border-antracite shadow-brutal max-h-48 overflow-y-auto no-scrollbar z-30">
+                        class="hidden absolute top-full left-0 right-0 mt-1.5 bg-white/95 backdrop-blur-[18px] border-[0.5px] border-white/80 rounded-xl shadow-[0_8px_24px_rgba(15,23,42,0.1)] max-h-60 overflow-y-auto no-scrollbar divide-y-[0.5px] divide-slate-200/70 z-40">
                     </ul>
                 </div>
 
-                <div class="flex flex-col gap-1 mt-2">
-                    <label for="data" class="text-sm font-bold uppercase tracking-wider">Data di viaggio</label>
+                <div
+                    class="min-h-[58px] rounded-xl px-3.5 py-2.5 bg-white/40 border-[0.5px] border-white/50 focus-within:border-[#045FB0]/40 focus-within:bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] transition-colors duration-150 flex flex-col justify-center">
+                    <label for="data"
+                        class="flex items-center gap-1.5 text-[11px] text-slate-600 uppercase font-medium tracking-wide leading-none mb-1">
+                        <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" stroke-width="2" />
+                            <path stroke-linecap="round" stroke-width="2" d="M16 2v4M8 2v4M3 10h18" />
+                        </svg>
+                        <span>Data di viaggio</span>
+                    </label>
                     <input type="date" id="data" required
-                        class="w-full max-w-full min-w-0 bg-avorio border-2 border-antracite rounded-none px-4 py-3 text-base font-semibold focus:outline-none focus:ring-0 focus:border-antracite focus:bg-bluast/10 transition-colors appearance-none">
+                        class="w-full max-w-full min-w-0 bg-transparent text-base font-semibold text-slate-900 tabular-nums focus:outline-none leading-tight appearance-none">
                 </div>
 
                 <button type="submit"
-                    class="mt-4 w-full bg-bluast text-white border-2 border-antracite font-bold text-lg py-4 px-6 uppercase tracking-wider shadow-brutal hover:shadow-brutal-lg hover:-translate-y-0.5 active:shadow-brutal-active active:translate-y-1 transition-all">
+                    class="mt-1 min-h-[50px] w-full text-sm font-semibold uppercase tracking-wider text-white bg-[#045FB0]/90 hover:bg-[#034C8E] shadow-[0_2px_8px_rgba(4,95,176,0.15),inset_0_1px_1px_rgba(255,255,255,0.3)] border-[0.5px] border-white/20 active:scale-[0.98] transition-all duration-150 rounded-xl flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
                     Cerca Orari
                 </button>
             </form>
         </section>
 
         <section id="savedRoutesSection" class="hidden flex flex-col gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-antracite/70">Tratte salvate</span>
-            <div id="savedRoutesList" class="flex flex-col gap-2"></div>
+            <h2 class="text-xs font-semibold text-slate-600 px-1">Tratte salvate</h2>
+            <div id="savedRoutesList" class="flex flex-col gap-2.5"></div>
         </section>
 
         <div id="errorBox"
-            class="hidden bg-terracotta/10 border-2 border-terracotta text-terracotta p-4 shadow-[4px_4px_0px_#E05D3A] font-medium"
+            class="hidden bg-red-50/85 backdrop-blur-[14px] border-[0.5px] border-red-300/80 text-red-800 rounded-2xl px-4 py-3.5 shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-start gap-2.5"
             role="alert">
-            <span class="block uppercase font-bold text-sm mb-1">Errore</span>
-            <span id="errorText" class="text-sm">Si è verificato un problema.</span>
+            <svg class="w-4 h-4 shrink-0 mt-0.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="flex flex-col">
+                <span class="text-xs font-semibold">Attenzione</span>
+                <span id="errorText" class="text-xs font-medium leading-snug mt-0.5">Si è verificato un problema.</span>
+            </div>
         </div>
 
-        <div id="loading" class="hidden flex flex-col gap-4" aria-busy="true" aria-live="polite">
-            <div class="flex items-center justify-center gap-3 py-2">
-                <div class="w-4 h-4 border-2 border-bluast border-t-transparent rounded-full animate-spin"></div>
-                <p class="font-bold uppercase tracking-wider text-xs text-antracite/70">Ricerca in corso...</p>
+        <div id="loading" class="hidden flex flex-col gap-3" aria-busy="true" aria-live="polite">
+            <div class="flex items-center gap-2 px-1">
+                <div class="w-3.5 h-3.5 border-2 border-[#045FB0] border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-xs font-medium text-slate-600">Ricerca corse in corso…</p>
             </div>
 
-            <div class="bg-white border-2 border-antracite shadow-brutal flex flex-col animate-pulse">
-                <div class="p-4 flex flex-col gap-3">
-                    <div class="flex justify-between items-start">
-                        <div class="flex flex-col gap-2">
-                            <span class="block h-2.5 w-14 bg-antracite/15"></span>
-                            <span class="block h-9 w-24 bg-antracite/15"></span>
-                        </div>
-                        <div class="flex flex-col items-end gap-2">
-                            <span class="block h-2.5 w-12 bg-antracite/15"></span>
-                            <span class="block h-4 w-10 bg-antracite/15"></span>
-                        </div>
+            <div class="flex flex-col gap-3">
+                <div
+                    class="rounded-2xl p-4 border-[0.5px] border-white/60 bg-white/45 backdrop-blur-[14px] shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] flex flex-col gap-3 animate-pulse">
+                    <div class="flex items-center justify-between">
+                        <span class="block h-6 w-16 bg-white/75 rounded-lg"></span>
+                        <span class="block h-4 w-12 bg-white/60 rounded"></span>
                     </div>
-                    <div class="pt-3 border-t-2 border-antracite/10 mt-1 flex flex-col gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="h-4 w-8 bg-bluast/30 border border-antracite/20"></span>
-                            <span class="h-4 w-3/4 bg-antracite/15"></span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="h-4 w-8 bg-bluast/30 border border-antracite/20"></span>
-                            <span class="h-4 w-2/3 bg-antracite/15"></span>
-                        </div>
-                    </div>
+                    <span class="block h-3.5 w-3/4 bg-white/60 rounded"></span>
                 </div>
-                <div class="w-full bg-avorio border-t-2 border-antracite py-3.5 flex justify-center">
-                    <span class="h-3.5 w-32 bg-antracite/15"></span>
-                </div>
-            </div>
-
-            <div class="bg-white border-2 border-antracite shadow-brutal flex flex-col animate-pulse">
-                <div class="p-4 flex flex-col gap-3">
-                    <div class="flex justify-between items-start">
-                        <div class="flex flex-col gap-2">
-                            <span class="block h-2.5 w-14 bg-antracite/15"></span>
-                            <span class="block h-9 w-24 bg-antracite/15"></span>
-                        </div>
-                        <div class="flex flex-col items-end gap-2">
-                            <span class="block h-2.5 w-12 bg-antracite/15"></span>
-                            <span class="block h-4 w-10 bg-antracite/15"></span>
-                        </div>
+                <div
+                    class="rounded-2xl p-4 border-[0.5px] border-white/60 bg-white/45 backdrop-blur-[14px] shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] flex flex-col gap-3 animate-pulse">
+                    <div class="flex items-center justify-between">
+                        <span class="block h-6 w-16 bg-white/75 rounded-lg"></span>
+                        <span class="block h-4 w-12 bg-white/60 rounded"></span>
                     </div>
-                    <div class="pt-3 border-t-2 border-antracite/10 mt-1 flex flex-col gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="h-4 w-8 bg-bluast/30 border border-antracite/20"></span>
-                            <span class="h-4 w-2/3 bg-antracite/15"></span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="h-4 w-8 bg-bluast/30 border border-antracite/20"></span>
-                            <span class="h-4 w-1/2 bg-antracite/15"></span>
-                        </div>
-                    </div>
+                    <span class="block h-3.5 w-2/3 bg-white/60 rounded"></span>
                 </div>
-                <div class="w-full bg-avorio border-t-2 border-antracite py-3.5 flex justify-center">
-                    <span class="h-3.5 w-32 bg-antracite/15"></span>
+                <div
+                    class="rounded-2xl p-4 border-[0.5px] border-white/60 bg-white/45 backdrop-blur-[14px] shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] flex flex-col gap-3 animate-pulse">
+                    <div class="flex items-center justify-between">
+                        <span class="block h-6 w-16 bg-white/75 rounded-lg"></span>
+                        <span class="block h-4 w-12 bg-white/60 rounded"></span>
+                    </div>
+                    <span class="block h-3.5 w-4/5 bg-white/60 rounded"></span>
                 </div>
             </div>
         </div>
 
-        <section id="results" class="flex flex-col gap-4 pb-4"></section>
+        <section id="results" class="flex flex-col gap-3 pb-4"></section>
     </main>
 
-    <footer
-        class="mt-auto py-6 flex flex-col items-center justify-center text-center px-4 gap-3 border-t border-antracite/10 bg-white/50">
-        <p
-            class="text-[10px] font-bold uppercase tracking-wider text-terracotta bg-terracotta/10 border border-terracotta px-2 py-0.5 shadow-[1px_1px_0px_#E05D3A]">
-            Applicazione Non Ufficiale
+    <footer class="mt-auto pt-4 pb-8 px-4 text-center text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
+        <p class="text-[11px] text-slate-500">
+            Progetto indipendente non affiliato a AST (Azienda Siciliana Trasporti). Orari a scopo informativo: verifica
+            sempre sul canale ufficiale.
         </p>
-        <p class="text-[11px] font-medium text-antracite/60 max-w-xs leading-relaxed">
-            Questo sito è un progetto indipendente e <strong>NON è affiliato</strong>,
-            autorizzato o connesso a AST (Azienda Siciliana Trasporti). I marchi, i nomi e i dati dei trasporti
-            appartengono ai legittimi proprietari. Gli orari sono mostrati a puro scopo informativo: verifica sempre le
-            corse sul canale ufficiale.
-        </p>
-        <p class="text-[9px] font-medium text-antracite/30 uppercase tracking-[0.2em] mt-1">
-            <a href="https://github.com/overpino" target="_blank" rel="noopener noreferrer" class="hover:text-antracite/60 transition-colors">github.com/overpino</a> - 2026
+        <p class="mt-2 text-[11px] text-slate-500">
+            <a href="https://github.com/overpino" target="_blank" rel="noopener noreferrer"
+                class="hover:text-[#045FB0] underline underline-offset-2 transition-colors duration-150 py-1 inline-block">github.com/overpino</a>
+            - 2026
         </p>
     </footer>
 
     <script>
         const API_BASE_URL = '/api';
         let listaCittaGlobal = [];
+        let lastSearchParams = null;
 
         const SAVED_ROUTES_KEY = 'ast_saved_routes_v1';
 
@@ -342,6 +298,9 @@
             const list = document.getElementById(listId);
             const hidden = document.getElementById(hiddenId);
 
+            if (input.dataset.acBound === '1') return;
+            input.dataset.acBound = '1';
+
             const renderList = (filterText) => {
                 const excludedId = excludeInputId ? document.getElementById(excludeInputId).value : null;
                 const source = sourceGetter();
@@ -351,12 +310,20 @@
                     c.id !== excludedId
                 );
 
+                list.innerHTML = '';
                 if (filtered.length === 0) {
-                    list.innerHTML = `<li class="px-4 py-3 text-antracite/50 italic font-semibold">Nessuna fermata trovata</li>`;
+                    const emptyLi = document.createElement('li');
+                    emptyLi.className = 'px-4 py-3 text-sm text-slate-500 italic';
+                    emptyLi.textContent = 'Nessuna fermata trovata';
+                    list.appendChild(emptyLi);
                 } else {
-                    list.innerHTML = filtered.map(c =>
-                        `<li data-id="${c.id}" class="px-4 py-3 border-b-2 border-antracite/10 hover:bg-bluast hover:text-white cursor-pointer font-semibold uppercase text-sm transition-colors">${c.nome}</li>`
-                    ).join('');
+                    filtered.forEach(c => {
+                        const li = document.createElement('li');
+                        li.dataset.id = c.id;
+                        li.className = 'px-4 py-3 text-sm font-medium text-slate-800 hover:bg-[#045FB0] hover:text-white cursor-pointer transition-colors duration-150';
+                        li.textContent = c.nome;
+                        list.appendChild(li);
+                    });
                 }
             };
 
@@ -423,10 +390,79 @@
 
             arrivoInput.disabled = false;
             arrivoInput.placeholder = "Scrivi o scegli destinazione...";
-            arrivoContainer.classList.remove('opacity-50');
+            arrivoContainer.classList.remove('opacity-60');
         }
 
-        async function caricaCitta() {
+        async function swapCities() {
+            const pInput = document.getElementById('partenzaInput');
+            const pValue = document.getElementById('partenzaValue');
+            const aInput = document.getElementById('arrivoInput');
+            const aValue = document.getElementById('arrivoValue');
+            const arrivoContainer = document.getElementById('arrivoContainer');
+
+            const oldPID = pValue.value;
+            const oldPName = pInput.value.trim();
+            const oldAID = aValue.value;
+            const oldAName = aInput.value.trim();
+
+            if (!oldAID) {
+                if (!oldPID) {
+                    pInput.focus();
+                } else {
+                    aInput.focus();
+                }
+                return;
+            }
+
+            hideError();
+
+            pInput.value = oldAName;
+            pValue.value = oldAID;
+
+            aInput.disabled = true;
+            aInput.value = "";
+            aValue.value = "";
+            aInput.placeholder = "Verifica tratta...";
+            arrivoContainer.classList.add('opacity-60');
+
+            let validDests = [];
+            try {
+                const res = await fetch(`${API_BASE_URL}/destinations?partenza=${encodeURIComponent(oldAID)}`);
+                if (res.ok) {
+                    const dests = await res.json();
+                    if (Array.isArray(dests)) {
+                        validDests = dests;
+                    }
+                }
+            } catch (_) {}
+
+            listaDestinazioniGlobal = validDests.length > 0 ? validDests : listaCittaGlobal;
+
+            const matchingReturn = oldPID
+                ? validDests.find(d => String(d.id) === String(oldPID))
+                : null;
+
+            aInput.disabled = false;
+            arrivoContainer.classList.remove('opacity-60');
+
+            if (matchingReturn) {
+                aInput.value = matchingReturn.nome || oldPName;
+                aValue.value = matchingReturn.id;
+                aInput.placeholder = "Scrivi o scegli destinazione...";
+            } else {
+                aInput.value = "";
+                aValue.value = "";
+                aInput.placeholder = "Scegli destinazione valida...";
+                if (oldPName) {
+                    showError(`Da ${oldAName} non sono disponibili corse dirette verso ${oldPName}. Seleziona una destinazione valida.`);
+                }
+                aInput.focus();
+            }
+        }
+
+        document.getElementById('swapCitiesBtn').addEventListener('click', swapCities);
+
+        async function caricaCitta(forceRefresh = false) {
             const CACHE_KEY = 'ast_cities_data_v2';
             const CACHE_TIME_KEY = 'ast_cities_timestamp_v2';
             const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
@@ -434,13 +470,17 @@
             localStorage.removeItem('ast_cities_data');
             localStorage.removeItem('ast_cities_timestamp');
 
+            if (forceRefresh) {
+                localStorage.removeItem(CACHE_TIME_KEY);
+            }
+
             try {
                 const cachedData = localStorage.getItem(CACHE_KEY);
                 const cachedTime = localStorage.getItem(CACHE_TIME_KEY);
                 const now = new Date().getTime();
 
                 let parsedCache = null;
-                if (cachedData && cachedTime && (now - parseInt(cachedTime, 10)) < CACHE_TTL) {
+                if (!forceRefresh && cachedData && cachedTime && (now - parseInt(cachedTime, 10)) < CACHE_TTL) {
                     const candidate = JSON.parse(cachedData);
                     if (Array.isArray(candidate) && candidate.length > 50 && candidate.every(c => /^\d+$/.test(String(c.id)))) {
                         parsedCache = candidate;
@@ -505,18 +545,22 @@
             renderSavedRoutes();
         }
 
-        function ensureSavedRoute(route) {
-            const routes = getSavedRoutes();
-            if (!routes.some(r => r.pID === route.pID && r.aID === route.aID)) {
-                routes.unshift({
-                    pID: route.pID,
-                    pName: route.pName,
-                    aID: route.aID,
-                    aName: route.aName
-                });
-                setSavedRoutes(routes);
-                renderSavedRoutes();
+        function updateSaveRouteToggleBtn(btn, saved) {
+            if (!btn) return;
+            btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+            if (saved) {
+                btn.className = "bg-[#045FB0]/90 hover:bg-[#034C8E] border-[0.5px] border-white/25 text-white rounded-xl min-h-[44px] px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 shadow-[0_2px_8px_rgba(4,95,176,0.18),inset_0_1px_1px_rgba(255,255,255,0.3)] active:scale-[0.98] transition-all duration-150 shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40";
+                btn.innerHTML = `<svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v17l-8-4-8 4V4a1 1 0 0 1 1-1z"/></svg><span>Tratta salvata</span>`;
+            } else {
+                btn.className = "bg-white/55 hover:bg-white/80 border-[0.5px] border-white/70 text-slate-700 hover:text-[#045FB0] rounded-xl min-h-[44px] px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 shadow-[0_1px_4px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.5)] active:scale-[0.98] transition-all duration-150 shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40";
+                btn.innerHTML = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg><span>Salva tratta</span>`;
             }
+        }
+
+        function syncSaveRouteButtonState() {
+            const btn = document.getElementById('saveRouteToggleBtn');
+            if (!btn) return;
+            updateSaveRouteToggleBtn(btn, isRouteSaved(btn.dataset.pid, btn.dataset.aid));
         }
 
         function renderSavedRoutes() {
@@ -527,6 +571,7 @@
             if (routes.length === 0) {
                 section.classList.add('hidden');
                 list.innerHTML = '';
+                syncSaveRouteButtonState();
                 return;
             }
 
@@ -534,19 +579,19 @@
             list.innerHTML = '';
 
             routes.forEach(route => {
-                const wrapper = document.createElement('div');
-                wrapper.className = "bg-white border-2 border-antracite shadow-brutal flex items-stretch";
+                const card = document.createElement('div');
+                card.className = "rounded-xl bg-white/45 backdrop-blur-[14px] border-[0.5px] border-white/60 shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-stretch overflow-hidden min-h-[52px]";
 
                 const runBtn = document.createElement('button');
                 runBtn.type = 'button';
-                runBtn.className = "flex-1 px-4 py-3 text-left flex items-center justify-between gap-2 hover:bg-bluast hover:text-white transition-colors group";
+                runBtn.className = "flex-1 min-w-0 px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-white/30 focus:outline-none focus-visible:bg-white/45 transition-colors duration-150 cursor-pointer";
 
                 const routeLabel = document.createElement('span');
-                routeLabel.className = "text-xs font-bold uppercase tracking-wide leading-tight";
+                routeLabel.className = "text-sm font-semibold text-slate-800 leading-snug";
                 routeLabel.textContent = `${route.pName} → ${route.aName}`;
 
                 const todayBadge = document.createElement('span');
-                todayBadge.className = "text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 border border-antracite bg-avorio text-antracite shrink-0";
+                todayBadge.className = "text-xs text-[#045FB0] font-semibold shrink-0";
                 todayBadge.textContent = "Oggi";
 
                 runBtn.appendChild(routeLabel);
@@ -557,17 +602,19 @@
                 removeBtn.type = 'button';
                 removeBtn.setAttribute('aria-label', `Rimuovi tratta ${route.pName} - ${route.aName}`);
                 removeBtn.setAttribute('title', 'Rimuovi dai salvati');
-                removeBtn.className = "px-3 border-l-2 border-antracite bg-bluast text-white hover:bg-terracotta transition-colors flex items-center justify-center";
-                removeBtn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3h14a1 1 0 0 1 1 1v17l-8-4-8 4V4a1 1 0 0 1 1-1z"/></svg>`;
+                removeBtn.className = "min-w-[52px] min-h-[52px] px-3 border-l-[0.5px] border-white/60 text-[#045FB0] hover:text-red-600 hover:bg-red-50/40 transition-colors duration-150 flex items-center justify-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer";
+                removeBtn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v17l-8-4-8 4V4a1 1 0 0 1 1-1z"/></svg>`;
                 removeBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     toggleSavedRoute(route);
                 });
 
-                wrapper.appendChild(runBtn);
-                wrapper.appendChild(removeBtn);
-                list.appendChild(wrapper);
+                card.appendChild(runBtn);
+                card.appendChild(removeBtn);
+                list.appendChild(card);
             });
+
+            syncSaveRouteButtonState();
         }
 
         function runSavedRouteToday(route) {
@@ -581,7 +628,7 @@
             arrivoInput.placeholder = "Scrivi o scegli destinazione...";
             arrivoInput.value = route.aName;
             document.getElementById('arrivoValue').value = route.aID;
-            arrivoContainer.classList.remove('opacity-50');
+            arrivoContainer.classList.remove('opacity-60');
             listaDestinazioniGlobal = [{ id: route.aID, nome: route.aName }];
 
             inputData.min = todayISO;
@@ -601,6 +648,7 @@
 
         async function executeSearch(pID, pName, aID, aName, isoDate) {
             hideError();
+            lastSearchParams = { pID, pName, aID, aName, isoDate };
             document.getElementById('results').innerHTML = '';
             document.getElementById('loading').classList.remove('hidden');
 
@@ -643,92 +691,161 @@
             await executeSearch(pID, pName, aID, aName, inputData.value);
         });
 
+        function formatRouteSummary(tratta) {
+            if (!tratta) return '';
+            if (tratta.toLowerCase().includes('arrivo a:')) {
+                const parti = tratta.split(/arrivo a:/i);
+                const p = parti[0].replace(/partenz[ae]\s*da:/i, '').trim();
+                const a = parti[1].trim();
+                return a ? `${p} → ${a}` : p;
+            }
+            return tratta.trim();
+        }
+
+        function computeDurationLabel(startTime, endTime) {
+            const matchStart = /^(\d{1,2}):(\d{2})$/.exec((startTime || '').trim());
+            const matchEnd = /^(\d{1,2}):(\d{2})$/.exec((endTime || '').trim());
+            if (!matchStart || !matchEnd) return '';
+            const startMin = parseInt(matchStart[1], 10) * 60 + parseInt(matchStart[2], 10);
+            const endMin = parseInt(matchEnd[1], 10) * 60 + parseInt(matchEnd[2], 10);
+            let diff = endMin - startMin;
+            if (diff < 0) diff += 1440;
+            if (diff <= 0) return '';
+            const h = Math.floor(diff / 60);
+            const m = diff % 60;
+            if (h === 0) return `${m}m`;
+            return m === 0 ? `${h}h` : `${h}h ${m}m`;
+        }
+
         function renderResults(corse, pID, aID, date, pName, aName) {
             const resultsDiv = document.getElementById('results');
             if (corse.length === 0) { showError("Non ci sono pullman disponibili."); return; }
 
-            ensureSavedRoute({
-                pID,
-                pName: pName || pID,
-                aID,
-                aName: aName || aID
+            const headerBar = document.createElement('div');
+            headerBar.className = "flex items-center justify-between gap-2 px-1";
+
+            const headingWrap = document.createElement('div');
+            headingWrap.className = "flex flex-col";
+            const titleEl = document.createElement('h2');
+            titleEl.className = "text-xs font-semibold text-slate-700";
+            titleEl.textContent = `Orari disponibili (${corse.length})`;
+            const dateEl = document.createElement('span');
+            dateEl.className = "text-[11px] font-medium text-slate-500 tabular-nums";
+            dateEl.textContent = date;
+            headingWrap.appendChild(titleEl);
+            headingWrap.appendChild(dateEl);
+
+            const saveBtn = document.createElement('button');
+            saveBtn.id = 'saveRouteToggleBtn';
+            saveBtn.type = 'button';
+            saveBtn.dataset.pid = pID;
+            saveBtn.dataset.aid = aID;
+            updateSaveRouteToggleBtn(saveBtn, isRouteSaved(pID, aID));
+            saveBtn.addEventListener('click', () => {
+                toggleSavedRoute({
+                    pID,
+                    pName: pName || pID,
+                    aID,
+                    aName: aName || aID
+                });
             });
+
+            headerBar.appendChild(headingWrap);
+            headerBar.appendChild(saveBtn);
+            resultsDiv.appendChild(headerBar);
+
+            const cardsContainer = document.createElement('div');
+            cardsContainer.className = "flex flex-col gap-3";
 
             corse.forEach(corsa => {
                 const card = document.createElement('article');
-                card.className = "bg-white border-2 border-antracite shadow-brutal flex flex-col";
+                card.className = "rounded-2xl border-[0.5px] border-white/60 bg-white/45 backdrop-blur-[14px] shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] overflow-hidden transition-all duration-150";
                 const detailId = `dettagli-${corsa.idCorsa}`;
-
-                let luogoPartenza = corsa.tratta;
-                let luogoArrivo = "";
-                if (corsa.tratta.toLowerCase().includes("arrivo a:")) {
-                    const parti = corsa.tratta.split(/arrivo a:/i);
-                    luogoPartenza = parti[0].replace(/partenz[ae]\s*da:/i, '').trim();
-                    luogoArrivo = parti[1].trim();
-                }
-                card.innerHTML = `
-            <div class="p-4 flex flex-col gap-3">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <span class="block text-[10px] font-bold uppercase tracking-widest text-antracite/60">Partenza</span>
-                        <h2 class="text-4xl font-bold tracking-tighter js-partenza"></h2>
-                    </div>
-                    <div class="text-right">
-                        <span class="block text-[10px] font-bold uppercase tracking-widest text-antracite/60">Corsa ID</span>
-                        <span class="text-sm font-bold js-id"></span>
-                    </div>
-                </div>
-                <div class="pt-3 border-t-2 border-antracite/10 mt-1 flex flex-col gap-2">
-                    <div class="flex items-start gap-2">
-                        <span class="border border-antracite bg-bluast text-white text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">DA</span>
-                        <span class="text-sm font-bold uppercase leading-tight mt-0.5 js-luogo-partenza"></span>
-                    </div>
-                    <div class="js-arrivo-row hidden flex items-start gap-2">
-                        <span class="border border-antracite bg-bluast text-white text-[10px] font-bold px-1 uppercase tracking-widest min-w-[32px] text-center shadow-[1px_1px_0px_#1A1A1A]">A</span>
-                        <span class="text-sm font-bold uppercase leading-tight mt-0.5 js-luogo-arrivo"></span>
-                    </div>
-                </div>
-            </div>
-            <div id="${detailId}" class="hidden border-t-2 border-antracite bg-white p-4"></div>
-        `;
-
-                card.querySelector('.js-partenza').textContent = corsa.partenza;
-                card.querySelector('.js-id').textContent = `#${corsa.idCorsa}`;
-                card.querySelector('.js-luogo-partenza').textContent = luogoPartenza;
-                if (luogoArrivo) {
-                    const arrivoRow = card.querySelector('.js-arrivo-row');
-                    arrivoRow.classList.remove('hidden');
-                    arrivoRow.querySelector('.js-luogo-arrivo').textContent = luogoArrivo;
-                }
+                const summaryText = formatRouteSummary(corsa.tratta);
 
                 const btn = document.createElement('button');
-                btn.className = "w-full bg-avorio border-t-2 border-antracite py-3 text-sm font-bold uppercase tracking-wider hover:bg-bluast hover:text-white transition-colors flex justify-center items-center gap-2";
-                btn.innerHTML = `<span>Espandi Itinerario</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>`;
-                btn.addEventListener('click', () => toggleDetails(corsa.idCorsa, pID, aID, date, detailId));
+                btn.type = 'button';
+                btn.className = "w-full p-4 text-left flex flex-col gap-2.5 hover:bg-white/25 focus:outline-none focus-visible:bg-white/40 transition-colors duration-150 cursor-pointer";
+                btn.setAttribute('aria-expanded', 'false');
+                btn.setAttribute('aria-controls', detailId);
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-baseline gap-2 tabular-nums">
+                            <span class="font-bold text-2xl text-slate-900 leading-none js-partenza"></span>
+                            <span class="hidden text-base font-semibold text-[#045FB0] js-arrival-time"></span>
+                            <span class="hidden text-xs font-medium text-slate-600 js-duration"></span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-mono text-xs text-slate-500 tabular-nums js-id"></span>
+                            <svg class="w-5 h-5 text-slate-500 transition-transform duration-150 js-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t-[0.5px] border-white/50">
+                        <span class="block text-[13px] font-medium text-slate-700 leading-snug js-route-summary"></span>
+                    </div>
+                `;
 
-                const detailDiv = card.querySelector(`#${detailId}`);
-                card.insertBefore(btn, detailDiv);
+                btn.querySelector('.js-partenza').textContent = corsa.partenza;
+                btn.querySelector('.js-route-summary').textContent = summaryText;
+                btn.querySelector('.js-id').textContent = `#${corsa.idCorsa}`;
 
-                resultsDiv.appendChild(card);
+                const detailDiv = document.createElement('div');
+                detailDiv.id = detailId;
+                detailDiv.className = "hidden px-4 py-3.5 bg-white/35 border-t-[0.5px] border-white/50";
+
+                btn.addEventListener('click', () => toggleDetails(corsa.idCorsa, pID, aID, date, detailId, card));
+
+                card.appendChild(btn);
+                card.appendChild(detailDiv);
+                cardsContainer.appendChild(card);
             });
+
+            resultsDiv.appendChild(cardsContainer);
         }
 
-        async function toggleDetails(idCorsa, p, a, d, targetId) {
+        const BASE_CARD_SURFACE = [
+            'bg-white/45',
+            'border-white/60',
+            'shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)]'
+        ];
+        const HIGHLIGHT_CARD_SURFACE = [
+            'bg-white/75',
+            'border-white/80',
+            'shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_1px_4px_rgba(0,0,0,0.02)]'
+        ];
+
+        async function toggleDetails(idCorsa, p, a, d, targetId, cardArticle) {
             const container = document.getElementById(targetId);
-            const btnSpan = container.previousElementSibling.querySelector('span');
+            const btn = container.previousElementSibling;
+            const chevron = btn.querySelector('.js-chevron');
+            const arrivalSpan = btn.querySelector('.js-arrival-time');
+            const durationSpan = btn.querySelector('.js-duration');
 
             if (!container.classList.contains('hidden') && container.innerHTML !== '') {
                 container.classList.add('hidden');
-                btnSpan.textContent = 'Espandi Itinerario';
+                btn.setAttribute('aria-expanded', 'false');
+                if (chevron) chevron.classList.remove('rotate-180');
+                if (cardArticle) {
+                    cardArticle.classList.remove(...HIGHLIGHT_CARD_SURFACE);
+                    cardArticle.classList.add(...BASE_CARD_SURFACE);
+                }
                 return;
             }
 
             container.classList.remove('hidden');
-            btnSpan.textContent = 'Chiudi Itinerario';
+            btn.setAttribute('aria-expanded', 'true');
+            if (chevron) chevron.classList.add('rotate-180');
+            if (cardArticle) {
+                cardArticle.classList.remove(...BASE_CARD_SURFACE);
+                cardArticle.classList.add(...HIGHLIGHT_CARD_SURFACE);
+            }
+
             container.innerHTML = `
-                <div class="flex items-center gap-3 text-sm font-bold animate-pulse">
-                    <div class="w-4 h-4 border-2 border-antracite border-t-transparent rounded-full animate-spin"></div>
-                    Lettura fermate in corso...
+                <div class="flex items-center gap-2.5 text-xs font-medium text-slate-600 py-1">
+                    <div class="w-4 h-4 border-2 border-[#045FB0] border-t-transparent rounded-full animate-spin"></div>
+                    <span>Lettura fermate in corso…</span>
                 </div>
             `;
 
@@ -738,24 +855,53 @@
                 if (!res.ok) throw new Error();
                 const fermate = await res.json();
 
-                let html = '<div class="relative ml-2 mt-2 flex flex-col gap-4 border-l-2 border-antracite pl-6">';
+                if (Array.isArray(fermate) && fermate.length > 0) {
+                    const firstTime = fermate[0].orario || '';
+                    const lastTime = fermate[fermate.length - 1].orario || '';
+                    if (lastTime && arrivalSpan) {
+                        arrivalSpan.textContent = `→ ${lastTime}`;
+                        arrivalSpan.classList.remove('hidden');
+                    }
+                    const dur = computeDurationLabel(firstTime, lastTime);
+                    if (dur && durationSpan) {
+                        durationSpan.textContent = `(${dur})`;
+                        durationSpan.classList.remove('hidden');
+                    }
+                }
+
+                const timeline = document.createElement('div');
+                timeline.className = 'border-l border-white/80 ml-2 relative space-y-3 pl-5';
+
                 fermate.forEach((f, i) => {
-                    const isLast = i === fermate.length - 1;
-                    const markerColor = isLast ? 'bg-antracite' : 'bg-white';
-                    html += `
-                        <div class="relative">
-                            <div class="absolute -left-[31px] top-1 w-4 h-4 border-2 border-antracite ${markerColor}"></div>
-                            <div class="flex flex-col">
-                                <span class="font-bold text-lg leading-none">${f.orario || 'N/D'}</span>
-                                <span class="text-sm font-semibold uppercase text-antracite/80">${f.fermata}</span>
-                            </div>
-                        </div>
-                    `;
+                    const isEndpoint = i === 0 || i === fermate.length - 1;
+                    const stopRow = document.createElement('div');
+                    stopRow.className = 'relative flex items-baseline gap-3';
+
+                    const dot = document.createElement('span');
+                    dot.className = isEndpoint
+                        ? 'absolute -left-[25px] top-[5px] w-2.5 h-2.5 rounded-full bg-white border-2 border-[#045FB0]'
+                        : 'absolute -left-[24px] top-[6px] w-2 h-2 rounded-full bg-white/90 border border-slate-400';
+
+                    const timeEl = document.createElement('span');
+                    timeEl.className = 'text-[13px] font-semibold text-slate-800 tabular-nums w-12 shrink-0';
+                    timeEl.textContent = f.orario || 'N/D';
+
+                    const stopEl = document.createElement('span');
+                    stopEl.className = isEndpoint
+                        ? 'text-[13px] font-semibold text-slate-800 leading-snug'
+                        : 'text-[13px] text-slate-700 leading-snug';
+                    stopEl.textContent = f.fermata || '';
+
+                    stopRow.appendChild(dot);
+                    stopRow.appendChild(timeEl);
+                    stopRow.appendChild(stopEl);
+                    timeline.appendChild(stopRow);
                 });
-                html += '</div>';
-                container.innerHTML = html;
+
+                container.innerHTML = '';
+                container.appendChild(timeline);
             } catch (err) {
-                container.innerHTML = `<span class="text-sm font-bold text-terracotta uppercase">${err.message === "Troppe richieste." ? "Rallenta le richieste." : "Errore nel caricamento del percorso."}</span>`;
+                container.innerHTML = `<span class="text-xs font-medium text-red-700">${err.message === "Troppe richieste." ? "Rallenta le richieste." : "Errore nel caricamento del percorso."}</span>`;
             }
         }
 

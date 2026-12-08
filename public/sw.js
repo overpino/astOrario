@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'astorario-v1';
+const CACHE_VERSION = 'astorario-v2';
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
@@ -74,23 +74,6 @@ self.addEventListener('fetch', (event) => {
                     return response;
                 })
                 .catch(() => caches.match('/') || caches.match('/index.html'))
-        );
-        return;
-    }
-
-    // Font Google: cache-first
-    if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
-        event.respondWith(
-            caches.match(request).then((cached) => {
-                if (cached) return cached;
-                return fetch(request).then((response) => {
-                    if (response && (response.ok || response.type === 'opaque')) {
-                        const clone = response.clone();
-                        caches.open(DATA_CACHE).then((cache) => cache.put(request, clone));
-                    }
-                    return response;
-                });
-            })
         );
         return;
     }

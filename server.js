@@ -16,9 +16,9 @@ app.use(
         contentSecurityPolicy: {
             directives: {
                 defaultSrc: ["'self'"],
-                scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.tailwindcss.com", "https://gc.zgo.at"],
-                styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-                fontSrc: ["'self'", "https://fonts.gstatic.com"],
+                scriptSrc: ["'self'", "'unsafe-inline'", "https://gc.zgo.at"],
+                styleSrc: ["'self'", "'unsafe-inline'"],
+                fontSrc: ["'self'"],
                 imgSrc: ["'self'", "data:", "https://salvatorefede.goatcounter.com"],
                 connectSrc: ["'self'", "https://salvatorefede.goatcounter.com"],
                 workerSrc: ["'self'"],
