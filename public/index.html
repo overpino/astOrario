@@ -114,11 +114,16 @@
             <h1 class="font-bold text-3xl text-slate-900 tracking-tight">AstOrario</h1>
         </div>
 
-        <section
-            class="rounded-2xl p-4 border-[0.5px] border-white/60 bg-white/45 backdrop-blur-[14px] shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] relative z-30">
-            <form id="searchForm" class="flex flex-col gap-3">
-                <div class="relative">
-                    <div
+        <div id="autocompleteBackdrop"
+            class="hidden fixed inset-0 z-40 bg-transparent"
+            aria-hidden="true"></div>
+
+        <section class="relative p-4">
+            <div class="absolute inset-0 rounded-2xl border-[0.5px] border-white/60 bg-white/45 backdrop-blur-[14px] shadow-[0_2px_12px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.4)] pointer-events-none z-0"
+                aria-hidden="true"></div>
+            <form id="searchForm" class="relative flex flex-col gap-3">
+                <div id="partenzaWrapper" class="relative z-10">
+                    <div id="partenzaWell"
                         class="min-h-[58px] rounded-xl pl-3.5 pr-14 py-2.5 bg-white/40 border-[0.5px] border-white/50 focus-within:border-[#045FB0]/40 focus-within:bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] transition-colors duration-150 flex flex-col justify-center">
                         <label for="partenzaInput"
                             class="flex items-center gap-1.5 text-[11px] text-slate-600 uppercase font-medium tracking-wide leading-none mb-1">
@@ -136,14 +141,14 @@
                         <input type="hidden" id="partenzaValue" required>
                     </div>
                     <ul id="partenzaList"
-                        class="hidden absolute top-full left-0 right-0 mt-1.5 bg-white/95 backdrop-blur-[18px] border-[0.5px] border-white/80 rounded-xl shadow-[0_8px_24px_rgba(15,23,42,0.1)] max-h-60 overflow-y-auto no-scrollbar divide-y-[0.5px] divide-slate-200/70 z-40">
+                        class="hidden absolute top-full left-0 right-0 mt-1.5 bg-white/95 backdrop-blur-[16px] border-[0.5px] border-white/80 rounded-xl shadow-[0_4px_14px_rgba(15,23,42,0.06)] max-h-60 overflow-y-auto no-scrollbar divide-y-[0.5px] divide-slate-200/70 z-50">
                     </ul>
                 </div>
 
                 <div class="flex justify-end pr-3 -my-[28px] relative z-20 pointer-events-none">
                     <button type="button" id="swapCitiesBtn" aria-label="Scambia partenza e destinazione"
                         title="Inverti partenza e destinazione"
-                        class="pointer-events-auto w-11 h-11 flex items-center justify-center bg-white/85 backdrop-blur-[12px] hover:bg-white border-[0.5px] border-white/90 rounded-full text-slate-700 hover:text-[#045FB0] shadow-[0_4px_12px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,0.8)] active:scale-95 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
+                        class="pointer-events-auto w-11 h-11 flex items-center justify-center bg-white/85 backdrop-blur-[12px] hover:bg-white border-[0.5px] border-white/90 rounded-full text-slate-700 hover:text-[#045FB0] shadow-[0_2px_8px_rgba(15,23,42,0.05),inset_0_1px_1px_rgba(255,255,255,0.8)] active:scale-95 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
@@ -151,7 +156,7 @@
                     </button>
                 </div>
 
-                <div class="relative">
+                <div id="arrivoWrapper" class="relative z-10">
                     <div id="arrivoContainer"
                         class="min-h-[58px] rounded-xl pl-3.5 pr-14 py-2.5 bg-white/40 border-[0.5px] border-white/50 focus-within:border-[#045FB0]/40 focus-within:bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] opacity-60 transition-all duration-150 flex flex-col justify-center">
                         <label for="arrivoInput"
@@ -170,12 +175,12 @@
                         <input type="hidden" id="arrivoValue" required>
                     </div>
                     <ul id="arrivoList"
-                        class="hidden absolute top-full left-0 right-0 mt-1.5 bg-white/95 backdrop-blur-[18px] border-[0.5px] border-white/80 rounded-xl shadow-[0_8px_24px_rgba(15,23,42,0.1)] max-h-60 overflow-y-auto no-scrollbar divide-y-[0.5px] divide-slate-200/70 z-40">
+                        class="hidden absolute top-full left-0 right-0 mt-1.5 bg-white/95 backdrop-blur-[16px] border-[0.5px] border-white/80 rounded-xl shadow-[0_4px_14px_rgba(15,23,42,0.06)] max-h-60 overflow-y-auto no-scrollbar divide-y-[0.5px] divide-slate-200/70 z-50">
                     </ul>
                 </div>
 
                 <div
-                    class="min-h-[58px] rounded-xl px-3.5 py-2.5 bg-white/40 border-[0.5px] border-white/50 focus-within:border-[#045FB0]/40 focus-within:bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] transition-colors duration-150 flex flex-col justify-center">
+                    class="relative z-10 min-h-[58px] rounded-xl px-3.5 py-2.5 bg-white/40 border-[0.5px] border-white/50 focus-within:border-[#045FB0]/40 focus-within:bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] transition-colors duration-150 flex flex-col justify-center">
                     <label for="data"
                         class="flex items-center gap-1.5 text-[11px] text-slate-600 uppercase font-medium tracking-wide leading-none mb-1">
                         <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor"
@@ -190,7 +195,7 @@
                 </div>
 
                 <button type="submit"
-                    class="mt-1 min-h-[50px] w-full text-sm font-semibold uppercase tracking-wider text-white bg-[#045FB0]/90 hover:bg-[#034C8E] shadow-[0_2px_8px_rgba(4,95,176,0.15),inset_0_1px_1px_rgba(255,255,255,0.3)] border-[0.5px] border-white/20 active:scale-[0.98] transition-all duration-150 rounded-xl flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
+                    class="relative z-10 mt-1 min-h-[50px] w-full text-sm font-semibold uppercase tracking-wider text-white bg-[#045FB0]/90 hover:bg-[#034C8E] shadow-[0_2px_8px_rgba(4,95,176,0.15),inset_0_1px_1px_rgba(255,255,255,0.3)] border-[0.5px] border-white/20 active:scale-[0.98] transition-all duration-150 rounded-xl flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#045FB0]/40 cursor-pointer">
                     Cerca Orari
                 </button>
             </form>
@@ -293,10 +298,95 @@
 
         let listaDestinazioniGlobal = [];
 
-        function setupAutocomplete(inputId, listId, hiddenId, onSelectCallback = null, excludeInputId = null, sourceGetter = () => listaCittaGlobal) {
+        let activeAutocomplete = null;
+        const BASE_WELL_CLASSES = ['bg-white/40', 'border-white/50', 'shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]'];
+        const ELEVATED_WELL_CLASSES = ['bg-white/85', 'border-white/90', 'shadow-[0_2px_10px_rgba(15,23,42,0.05)]'];
+
+        function setWellElevated(well, elevated) {
+            if (!well) return;
+            if (elevated) {
+                well.classList.remove(...BASE_WELL_CLASSES);
+                well.classList.add(...ELEVATED_WELL_CLASSES);
+            } else {
+                well.classList.remove(...ELEVATED_WELL_CLASSES);
+                well.classList.add(...BASE_WELL_CLASSES);
+            }
+        }
+
+        function setSwapButtonHidden(hidden) {
+            const swapBtn = document.getElementById('swapCitiesBtn');
+            if (!swapBtn) return;
+            if (hidden) {
+                swapBtn.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                swapBtn.classList.remove('pointer-events-auto');
+            } else {
+                swapBtn.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+                swapBtn.classList.add('pointer-events-auto');
+            }
+        }
+
+        function closeAllAutocompletes(restorePrevious = false) {
+            const backdrop = document.getElementById('autocompleteBackdrop');
+            if (backdrop) backdrop.classList.add('hidden');
+            setSwapButtonHidden(false);
+
+            if (activeAutocomplete) {
+                const { input, hidden, wrapper, well, list, prevName, prevId, dirty } = activeAutocomplete;
+                if (restorePrevious && !dirty && !hidden.value && prevName && prevId) {
+                    input.value = prevName;
+                    hidden.value = prevId;
+                }
+                list.classList.add('hidden');
+                if (wrapper) {
+                    wrapper.classList.remove('z-50');
+                    wrapper.classList.add('z-10');
+                }
+                setWellElevated(well, false);
+                if (restorePrevious && document.activeElement === input) {
+                    input.blur();
+                }
+                activeAutocomplete = null;
+            } else {
+                ['partenzaList', 'arrivoList'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.add('hidden');
+                });
+                ['partenzaWrapper', 'arrivoWrapper'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.classList.remove('z-50');
+                        el.classList.add('z-10');
+                    }
+                });
+                ['partenzaWell', 'arrivoContainer'].forEach(id => {
+                    setWellElevated(document.getElementById(id), false);
+                });
+            }
+        }
+
+        const autocompleteBackdrop = document.getElementById('autocompleteBackdrop');
+        if (autocompleteBackdrop) {
+            autocompleteBackdrop.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                closeAllAutocompletes(true);
+            });
+            autocompleteBackdrop.addEventListener('click', () => {
+                closeAllAutocompletes(true);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && activeAutocomplete) {
+                closeAllAutocompletes(true);
+            }
+        });
+
+        function setupAutocomplete(inputId, listId, hiddenId, wrapperId, wellId, onSelectCallback = null, excludeInputId = null, sourceGetter = () => listaCittaGlobal) {
             const input = document.getElementById(inputId);
             const list = document.getElementById(listId);
             const hidden = document.getElementById(hiddenId);
+            const wrapper = document.getElementById(wrapperId);
+            const well = document.getElementById(wellId);
 
             if (input.dataset.acBound === '1') return;
             input.dataset.acBound = '1';
@@ -327,41 +417,86 @@
                 }
             };
 
+            const openDropdown = () => {
+                if (activeAutocomplete && activeAutocomplete.inputId !== inputId) {
+                    closeAllAutocompletes(true);
+                }
+                if (!activeAutocomplete || activeAutocomplete.inputId !== inputId) {
+                    activeAutocomplete = {
+                        inputId,
+                        input,
+                        hidden,
+                        wrapper,
+                        well,
+                        list,
+                        prevName: input.value,
+                        prevId: hidden.value,
+                        dirty: false
+                    };
+                }
+                if (wrapper) {
+                    wrapper.classList.remove('z-10');
+                    wrapper.classList.add('z-50');
+                }
+                setWellElevated(well, true);
+                setSwapButtonHidden(true);
+                if (autocompleteBackdrop) {
+                    autocompleteBackdrop.classList.remove('hidden');
+                }
+                list.classList.remove('hidden');
+            };
+
             input.addEventListener('focus', () => {
+                openDropdown();
                 input.value = '';
                 hidden.value = '';
                 renderList('');
-                list.classList.remove('hidden');
             });
 
             input.addEventListener('input', (e) => {
-                list.classList.remove('hidden');
+                if (activeAutocomplete && activeAutocomplete.inputId === inputId) {
+                    activeAutocomplete.dirty = true;
+                }
+                openDropdown();
                 renderList(e.target.value);
             });
 
             list.addEventListener('mousedown', (e) => {
-                if (e.target.tagName === 'LI' && e.target.dataset.id) {
-                    input.value = e.target.textContent;
-                    hidden.value = e.target.dataset.id;
-                    list.classList.add('hidden');
-                    if (onSelectCallback) onSelectCallback();
+                const li = e.target.closest('li[data-id]');
+                if (li) {
+                    e.preventDefault();
+                    const prevSelectedId = activeAutocomplete ? activeAutocomplete.prevId : '';
+                    input.value = li.textContent;
+                    hidden.value = li.dataset.id;
+                    closeAllAutocompletes(false);
+                    input.blur();
+                    if (onSelectCallback && (inputId !== 'partenzaInput' || hidden.value !== prevSelectedId)) {
+                        onSelectCallback();
+                    }
                 }
             });
 
             input.addEventListener('blur', () => {
                 setTimeout(() => {
-                    list.classList.add('hidden');
+                    if (!activeAutocomplete || activeAutocomplete.inputId !== inputId) return;
                     const source = sourceGetter();
                     const esattaCorrispondenza = source.find(c => c.nome.toLowerCase() === input.value.trim().toLowerCase());
 
                     if (esattaCorrispondenza) {
+                        const prevSelectedId = activeAutocomplete.prevId;
                         input.value = esattaCorrispondenza.nome;
                         hidden.value = esattaCorrispondenza.id;
-                        if (onSelectCallback && inputId === 'partenzaInput') onSelectCallback();
-                    } else if (!hidden.value) {
-                        input.value = '';
+                        closeAllAutocompletes(false);
+                        if (onSelectCallback && inputId === 'partenzaInput' && hidden.value !== prevSelectedId) {
+                            onSelectCallback();
+                        }
+                    } else if (!activeAutocomplete.dirty && !hidden.value && activeAutocomplete.prevName && activeAutocomplete.prevId) {
+                        closeAllAutocompletes(true);
+                    } else {
+                        if (!hidden.value) input.value = '';
+                        closeAllAutocompletes(false);
                     }
-                }, 200);
+                }, 150);
             });
         }
 
@@ -499,8 +634,8 @@
                     localStorage.setItem(CACHE_TIME_KEY, now.toString());
                 }
 
-                setupAutocomplete('partenzaInput', 'partenzaList', 'partenzaValue', sbloccaDestinazione);
-                setupAutocomplete('arrivoInput', 'arrivoList', 'arrivoValue', null, 'partenzaValue', () => listaDestinazioniGlobal);
+                setupAutocomplete('partenzaInput', 'partenzaList', 'partenzaValue', 'partenzaWrapper', 'partenzaWell', sbloccaDestinazione);
+                setupAutocomplete('arrivoInput', 'arrivoList', 'arrivoValue', 'arrivoWrapper', 'arrivoContainer', null, 'partenzaValue', () => listaDestinazioniGlobal);
 
             } catch (err) {
                 document.getElementById('partenzaInput').placeholder = "Errore offline";
