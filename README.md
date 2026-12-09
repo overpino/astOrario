@@ -4,92 +4,35 @@
   # AstOrario
 </div>
 
-AstOrario is a mobile-optimized Progressive Web App (PWA) wrapper designed to check bus schedules, routes, and intermediate stops for the Azienda Siciliana Trasporti (AST) network in Sicily.
+AstOrario is an independent, mobile-first Progressive Web App for checking bus schedules, reachable destinations, and intermediate stops across the Azienda Siciliana Trasporti (AST) network in Sicily.
 
-The project queries AST transit data in real time over lightweight HTTP requests, parses the schedule layout, and displays clean itineraries, intermediate stops, and chronological connection data.
+## How it works
 
----
+The interface is built around a single search card with a light frosted-glass look optimized for smartphone screens. Picking a departure stop loads the valid reachable destinations for that route, and the icon button overlapping the two fields lets you invert the trip while checking whether the return connection exists.
 
-## Features
+Once results are loaded for a given date, tapping any departure card expands it in place to show the arrival time, total trip duration, and the full list of intermediate stops. Routes are not bookmarked automatically on every search: a toggle above the results lets you manually save favorite routes in browser storage for one-tap lookup of today's departures.
 
-* **Mobile-First Neo-Brutalist UI:** Responsive layout tailored for smartphones with skeleton loading placeholders during route searches.
-* **Dynamic Autocomplete & Route Filtering:** Real-time filtering for departure stations and automatic loading of valid reachable destinations (`/api/destinations`).
-* **Saved Routes (Bookmarks):** Searched routes are saved locally (`localStorage`) for one-tap lookup of today's departures, with bookmark toggle removal.
-* **Itinerary Expansion:** Interactive breakdown of intermediate stops and transit times along a selected bus run, accelerated by ASP.NET session cookie reuse.
-* **Installable PWA:** Includes Web App Manifest (`public/favicon/site.webmanifest`), Service Worker (`public/sw.js`) for app-shell caching, an in-app install prompt (with iOS Safari instructions), and an offline connectivity indicator.
+AstOrario also ships as an installable PWA with app-shell caching through `public/sw.js`, an install prompt (including iOS Safari instructions), and an offline banner when connectivity drops.
 
----
+## Architecture
 
-## Tech Stack
+The frontend uses vanilla JavaScript and Tailwind CSS v4 (`src/input.css` compiled to `public/css/style.css`). City lists are cached locally in the browser to keep autocomplete responsive.
 
-### Frontend
+The backend is a Node.js and Express v5 server (`server.js`) that queries the AST ASP.NET WebForms portal over plain HTTP with `axios` and persistent connections, without needing a headless browser. Responses and ASP.NET session cookies are cached in memory via `node-cache` with in-flight request deduplication, alongside Helmet security headers and IP rate limiting (100 requests per 15 minutes).
 
-* **HTML5:** Semantic structure with mobile/iOS PWA meta tags and regional SEO metadata.
-* **Tailwind CSS v4.0:** Compiled utility-first styling (`src/input.css` → `public/css/style.css`) with custom theme tokens and brutalist shadows.
-* **JavaScript (Vanilla):** Manages `localStorage` caching (cities and saved routes), autocomplete dropdowns, skeleton states, itinerary expansion, and PWA lifecycle/Service Worker registration.
+## Local setup and deployment
 
-### Backend
-
-* **Node.js & Express v5:** Lightweight server exposing REST endpoints (`/api/cities`, `/api/destinations`, `/api/search`, `/api/details`) and serving static assets from `public/`.
-* **Axios (Pure HTTP Scraping):** Queries the AST ASP.NET WebForms portal directly using `http.Agent` (`keepAlive`), cookie management, and lightweight HTML parsing—requiring no headless browser or Chromium binary.
-* **Node-Cache & Deduplication:** In-memory caching (24h for cities/destinations, 10m for searches/details and ASP.NET session cookies) plus in-flight request deduplication.
-* **Helmet & Express Rate Limit:** CSP/security headers (configured for PWA manifest and service worker scope) and API rate limiting (`100` requests per 15 minutes per IP).
-
-### Infrastructure & DevOps
-
-* **Docker:** Lightweight `node:22-slim` image with no browser dependencies, suitable for low-memory environments such as Render free tier.
-* **GitHub Actions:** CI workflow validating dependency installation, Tailwind CSS compilation, and `server.js` syntax.
-* **PM2:** Optional production process management scripts (`npm run start:prod` / `npm run stop:prod`).
-
----
-
-## Local Development
-
-Ensure you have Node.js (v20+) installed on your machine.
-
-### 1. Installation
+With Node.js 20 or newer installed, install dependencies, build the stylesheet, and start the server on port 3000:
 
 ```bash
 npm install
-```
-
-### 2. Styling Compilation
-
-Compile Tailwind CSS v4 into `public/css/style.css`:
-
-```bash
-npm run build
-```
-
-### 3. Execution
-
-Start the server on port `3000`:
-
-```bash
-npm run dev
-```
-
-Or build CSS and start in one command:
-
-```bash
 npm start
 ```
 
-The application will be accessible at `http://localhost:3000`.
+During development you can rebuild CSS separately with `npm run build` and launch the server directly with `npm run dev`. Optional environment variables are listed in `.env.example`: `PORT` (defaults to `3000`) and `ALLOWED_ORIGIN` for restricting CORS in production.
 
----
-
-## Configuration & Deployment
-
-Environment variables (documented in `.env.example`):
-
-* `PORT` — HTTP port to bind (`3000` by default).
-* `ALLOWED_ORIGIN` — Optional CORS origin restriction for production deployments.
-
-The `Dockerfile` uses `node:22-slim`, compiles Tailwind CSS during the image build, prunes dev dependencies, exposes port `3000`, and runs `node server.js` with minimal RAM overhead.
-
----
+A `Dockerfile` based on `node:22-slim` is included to build the CSS, prune dev dependencies, and run `node server.js` with minimal memory usage. Optional PM2 scripts (`npm run start:prod` and `npm run stop:prod`) are also defined in `package.json`.
 
 ## Disclaimer
 
-This application is an entirely independent, open-source educational project. It is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Azienda Siciliana Trasporti (AST) or any of its subsidiaries. All transit data, route information, schedules, and corporate trademarks remain the exclusive property of their respective owners.
+AstOrario is an independent, open-source project and is not affiliated with, endorsed by, or officially connected to Azienda Siciliana Trasporti (AST). Schedule data is provided for informational purposes only; always verify critical departures on official channels.
